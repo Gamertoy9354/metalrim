@@ -1,0 +1,39 @@
+{
+  "id": "senko-rs7",
+  "source": "45cb02e6",
+  "frame": { "up": "+y", "forward": "+z", "wheelbase": 2.43 },
+  "wheels": {},
+  "rules": [
+    { "mat": "Car_body", "slot": "paint", "note": "seen on hood, doors, roof" },
+    { "mat": "Glasswindow", "slot": "glass", "note": "glass by name" },
+    { "mat": "Black_Parts", "drop": true, "note": "stage by name" },
+    { "mat": "Chrome_Parts", "slot": "chrome", "note": "material name" },
+    { "mat": "intercooler", "slot": "chrome", "note": "bright metal" },
+    { "mat": "Pure_Black", "slot": "under", "note": "called paint but is not the main colour" },
+    { "mat": "Headlight_textures", "slot": "lampTail", "note": "glass, red, rear" },
+    { "part": ["p23", "p36"], "drop": true, "note": "stage, other vehicles or loose parts" },
+    { "comp": ["p10.0", "p10.1", "p17.0", "p24.0", "p24.1"], "slot": "lens", "note": "glass, rear" },
+    { "comp": ["p30.5", "p30.8", "p30.9", "p30.14"], "slot": "lampInd", "note": "glass, amber" },
+    { "comp": ["p31.0", "p31.2", "p31.1", "p31.3", "p31.8", "p31.9", "p31.14", "p31.10", "p31.13", "p31.11", "p31.12", "p31.15", "p31.29", "p31.17", "p31.27", "p31.18", "p31.26", "p31.20", "p31.24", "p31.21", "p31.23", "p31.22"], "slot": "lampRev", "note": "bright, behind a lamp glass" },
+    { "comp": ["p31.4", "p31.7", "p31.5", "p31.6", "p31.16", "p31.28", "p31.19", "p31.25"], "slot": "lampHead", "note": "bright, behind a lamp glass" },
+    { "comp": ["p43.0", "p43.1", "p43.3", "p43.4"], "slot": "paint2", "note": "called paint but is not the main colour" },
+    { "mat": "Headlight_textures", "box": { "z": [1.32, null] }, "per": "face", "tex": { "hue": [0.045, 0.13], "sat": [0.6, 1], "val": [0.22, 1] }, "slot": "lampInd", "note": "amber in the texture" },
+    { "mat": "Headlight_textures", "box": { "z": [null, -1.41] }, "per": "face", "tex": { "hue": [0.045, 0.13], "sat": [0.6, 1], "val": [0.22, 1] }, "slot": "lampInd", "note": "amber in the texture" },
+    { "mat": "Black_Parts", "near": { "mat": "Car_body", "dist": 0.006 }, "drop": true, "note": "second skin under the paint" },
+    { "comp": ["p26.0", "p26.1", "p27.0", "p27.1"], "panel": "mirror*" },
+    { "comp": ["p18.0", "p10.0", "p10.1"], "panel": "wing", "note": "rear wing, check it" }
+  ],
+  "panels": [
+    { "panel": "door*", "side": [[0.669, 0.388], [0.669, 0.836], [0.659, 0.886], [0.629, 0.925], [0.147, 1.177], [-0.094, 1.153], [-0.335, 1.201], [-0.576, 1.201], [-0.785, 0.886], [-0.785, 0.84], [-0.761, 0.668], [-0.925, 0.58], [-0.853, 0.468], [-0.833, 0.388], [-0.773, 0.276], [0.639, 0.276]], "margin": 0.09, "not": ["trim", "under", "interior"] },
+    { "panel": "fender*", "side": [[0.669, 0.28], [0.669, 0.388], [0.669, 0.836], [0.669, 0.946], [0.719, 0.976], [1.908, 0.607], [1.911, 0.612], [1.807, 0.62], [1.591, 0.688], [1.571, 0.708], [1.503, 0.712], [1.215, 0.662], [0.859, 0.28]], "top": [[0.707, 0.619], [0.707, 0.755], [0.619, 1.695], [0.619, 2.068], [1.279, 2.068], [1.279, 0.549]], "slots": ["paint", "paint2", "carbon", "trim", "chrome", "lampInd"] },
+    { "panel": "hood", "top": [[0, 0.775], [0.44, 0.711], [0.703, 0.755], [0.615, 1.695], [0.483, 1.965], [0.352, 1.995], [0, 2.003]], "box": { "y": [0.474, null] }, "margin": 0.08 },
+    { "panel": "bumperF", "side": [[1.255, 0.712], [1.503, 0.712], [1.571, 0.708], [1.591, 0.688], [1.807, 0.62], [1.911, 0.612], [1.968, 0.612], [2.368, 0.612], [2.368, 0], [1.255, 0]], "margin": 0.05 },
+    { "panel": "trunk", "top": [[0, -1.701], [0.826, -1.741], [0.758, -1.917], [0.69, -1.985], [0.598, -2.041], [0.598, -2.081], [0.598, -2.402], [0, -2.402]], "box": { "y": [0.856, null] }, "margin": 0.05 },
+    { "panel": "bumperR", "side": [[-1.255, 0.56], [-1.497, 0.56], [-1.561, 0.472], [-1.773, 0.468], [-1.869, 0.288], [-2.041, 0.34], [-2.102, 0.846], [-2.502, 0.846], [-2.502, 0], [-1.255, 0]], "margin": 0.05 },
+    { "panel": "skirt*", "side": [[0.894, 0.276], [0.679, 0.276], [0.639, 0.272], [-0.773, 0.272], [-0.843, 0.276], [-0.895, 0.276], [-0.895, 0], [0.894, 0]], "margin": 0.03 },
+    { "panel": "roof", "top": [[0, 0.021], [0.742, -0.029], [0.742, -0.822], [0, -0.872]], "margin": 0.04 }
+  ],
+  "structure": { "at": "front", "engine": "I6", "seats": 4 },
+  "cabin": { "drive": "L" },
+  "plates": { "style": "eu" }
+}

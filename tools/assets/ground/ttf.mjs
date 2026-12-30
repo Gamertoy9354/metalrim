@@ -1,0 +1,18 @@
+// Minimal TrueType outline reader: turns a string into an SVG path (em units, y up). Only what road lettering needs: cmap format 4, simple and composite glyphs, advance widths.
+export function ttf(buf) {
+  const u16 = (o) => buf.readUInt16BE(o), i16 = (o) => buf.readInt16BE(o), u32 = (o) => buf.readUInt32BE(o), T = {}; for (let i = 0; i < u16(4); i++) { const o = 12 + i * 16; T[buf.toString('latin1', o, o + 4)] = u32(o + 8); }
+  const upm = u16(T.head + 18), long = i16(T.head + 50), nH = u16(T.hhea + 34), loca = (g) => (long ? u32(T.loca + g * 4) : u16(T.loca + g * 2) * 2);
+  let sub = 0; for (let i = 0; i < u16(T.cmap + 2); i++) { const off = T.cmap + u32(T.cmap + 8 + i * 8); if (u16(off) === 4) sub = off; } if (!sub) throw new Error('no usable character map');
+  const gid = (ch) => { const n = u16(sub + 6) / 2, end = sub + 14, start = end + n * 2 + 2, delta = start + n * 2, ro = delta + n * 2; for (let i = 0; i < n; i++) if (ch <= u16(end + i * 2)) { const s = u16(start + i * 2); if (ch < s) return 0; const r = u16(ro + i * 2); if (!r) return (ch + i16(delta + i * 2)) & 65535; const g = u16(ro + i * 2 + r + (ch - s) * 2); return g ? (g + i16(delta + i * 2)) & 65535 : 0; } return 0; };
+  const outline = (g) => {
+    if (loca(g) === loca(g + 1)) return []; const o = T.glyf + loca(g), nc = i16(o); let p = o + 10;
+    if (nc < 0) { const out = []; let f; do { f = u16(p); const k = u16(p + 2); p += 4; let dx, dy, a = 1, b = 0, c = 0, d = 1; if (f & 1) { dx = i16(p); dy = i16(p + 2); p += 4; } else { dx = buf.readInt8(p); dy = buf.readInt8(p + 1); p += 2; } if (f & 8) { a = d = i16(p) / 16384; p += 2; } else if (f & 64) { a = i16(p) / 16384; d = i16(p + 2) / 16384; p += 4; } else if (f & 128) { a = i16(p) / 16384; b = i16(p + 2) / 16384; c = i16(p + 4) / 16384; d = i16(p + 6) / 16384; p += 8; } for (const q of outline(k)) out.push(q.map((v) => ({ x: a * v.x + c * v.y + dx, y: b * v.x + d * v.y + dy, on: v.on }))); } while (f & 32); return out; }
+    const ends = []; for (let i = 0; i < nc; i++, p += 2) ends.push(u16(p)); p += 2 + u16(p); const np = ends[nc - 1] + 1, fl = []; while (fl.length < np) { const f = buf[p++]; fl.push(f); if (f & 8) { let r = buf[p++]; while (r--) fl.push(f); } }
+    const read = (short, same) => { const out = []; let v = 0; for (const f of fl) { if (f & short) { const d = buf[p++]; v += f & same ? d : -d; } else if (!(f & same)) { v += i16(p); p += 2; } out.push(v); } return out; }, xs = read(2, 16), ys = read(4, 32);
+    let s = 0; return ends.map((e) => { const c = []; for (let i = s; i <= e; i++) c.push({ x: xs[i], y: ys[i], on: !!(fl[i] & 1) }); s = e + 1; return c; });
+  };
+  const contour = (c) => { const n = c.length; if (n < 2) return ''; const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, on: true }); let k = c.findIndex((v) => v.on), first; if (k < 0) { first = mid(c[0], c[n - 1]); k = -1; } else first = c[k]; const P = (v) => `${(v.x / upm).toFixed(4)} ${(v.y / upm).toFixed(4)}`; let d = 'M' + P(first), ctrl = null; for (let i = 1; i <= n; i++) { const v = i === n && k >= 0 ? first : c[(k + i + n) % n]; if (v.on) { d += ctrl ? `Q${P(ctrl)} ${P(v)}` : 'L' + P(v); ctrl = null; } else { if (ctrl) { const m = mid(ctrl, v); d += `Q${P(ctrl)} ${P(m)}`; } ctrl = v; } } if (ctrl) d += `Q${P(ctrl)} ${P(first)}`; return d + 'Z'; };
+  /** Glyphs with their pen positions; w = total advance in em. */
+  const layout = (str, track = 0) => { let x = 0; const out = []; for (const ch of str) { const g = gid(ch.codePointAt(0)), w = u16(T.hmtx + Math.min(g, nH - 1) * 4) / upm; out.push({ x, w, d: outline(g).map(contour).join('') }); x += w + track; } return { glyphs: out, w: x - track }; };
+  return { layout };
+}

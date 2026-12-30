@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>lab: engine audio</title>
+<style>
+  :root { color-scheme: dark; font: 13px/1.45 system-ui, sans-serif; }
+  body { margin: 0; background: #101216; color: #dfe3ea; display: grid; grid-template-columns: 300px 1fr; height: 100vh; overflow: hidden; }
+  aside { padding: 14px 16px; overflow: auto; background: #171a20; border-right: 1px solid #262b34; }
+  h1 { font-size: 14px; margin: 0 0 10px; letter-spacing: .02em; } h2 { font-size: 11px; margin: 16px 0 6px; color: #8d97a8; font-weight: 600; }
+  label { display: grid; grid-template-columns: 74px 1fr 48px; gap: 8px; align-items: center; margin: 3px 0; } label output { text-align: right; font-variant-numeric: tabular-nums; color: #a9b3c4; }
+  select, button { font: inherit; color: inherit; background: #222731; border: 1px solid #323946; border-radius: 5px; padding: 5px 8px; } select { width: 100%; } button { cursor: pointer; margin: 0 4px 4px 0; } button:hover { background: #2b313d; } button.on { background: #c8501e; border-color: #c8501e; color: #fff; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #f0a35e; outline-offset: 1px; } input[type=range] { width: 100%; accent-color: #e0702f; }
+  main { display: grid; grid-template-rows: auto 1fr 190px; min-width: 0; min-height: 0; } #gauges { display: flex; gap: 26px; padding: 12px 18px; font-variant-numeric: tabular-nums; } #gauges div { min-width: 74px; } #gauges b { display: block; font-size: 22px; font-weight: 600; } #gauges span { color: #8d97a8; font-size: 11px; }
+  canvas { width: 100%; height: 100%; display: block; min-height: 0; } #note { color: #8d97a8; font-size: 12px; margin-top: 12px; }
+</style>
+<aside>
+  <h1>Engine audio</h1><select id="car" aria-label="Car or engine"></select>
+  <h2>Drive</h2><div id="modes"></div>
+  <h2>Controls</h2><div id="controls"></div>
+  <h2>Upgrades</h2><div id="upgrades"></div>
+  <h2>Listen to</h2><div id="buses"></div>
+  <h2>Variant</h2><div id="flags"></div>
+  <div id="note"></div>
+</aside>
+<main><div id="gauges"></div><canvas id="wave" aria-label="Spectrogram"></canvas><canvas id="spec" aria-label="Spectrum"></canvas></main>
+<script type="module" src="./engine-audio.ts"></script>

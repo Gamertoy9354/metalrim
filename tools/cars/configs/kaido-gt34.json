@@ -1,0 +1,42 @@
+{
+  "id": "kaido-gt34",
+  "source": "ff8fb225",
+  "frame": { "forward": "+z", "up": "+y", "wheelbase": 2.665 },
+  "wheels": { "width": [0.262, 0.272], "brakes": "generate" },
+  "rules": [
+    { "mat": "Material.001", "slot": "paint" },
+    { "mat": "Material.002", "slot": "trim" },
+    { "mat": "Material.003", "slot": "under" },
+    { "mat": "Material.004", "slot": "chrome" },
+    { "mat": "Material.005", "slot": "chrome" },
+    { "mat": "Material.006", "slot": "glass" },
+    { "mat": "Material", "slot": "lens" },
+    { "mat": "Material.008", "slot": "trim" },
+    { "mat": "Material.009", "slot": "lampTail" },
+    { "mat": "Material.011", "slot": "lampInd" },
+    { "mat": ["Material.032", "Material.013", "Material.015"], "drop": true, "note": "maker and model badges" },
+    { "comp": ["p8.1", "p8.2", "p8.3", "p8.4", "p8.9", "p8.10", "p8.13", "p8.14"], "drop": true, "note": "badge outlines" },
+    { "comp": ["p8.5", "p8.6", "p8.7", "p8.8", "p8.11", "p8.12", "p8.15", "p8.16", "p8.17", "p8.18", "p8.19", "p8.20"], "slot": "lampHead", "note": "reflectors and bulbs" },
+    { "comp": "p5.2", "slot": "lampTail", "note": "high stop lamp" },
+    { "comp": ["p5.5", "p5.6"], "slot": "lampRev" },
+    { "comp": "p8.0", "slot": "metal", "note": "tail pipe" },
+    { "comp": ["p4.4", "p4.5"], "slot": "chrome", "panel": "mirror*" },
+    { "comp": ["p0.7", "p0.8"], "panel": "mirror*" },
+    { "comp": ["p9.6", "p9.7", "p9.8", "p9.9"], "slot": "trim" },
+    { "comp": ["p0.1", "p0.5", "p0.6"], "panel": "wing" },
+    { "comp": "p10.4", "slot": "trim", "panel": "wing" },
+    { "comp": ["p0.2", "p5.2"], "panel": "trunk" }
+  ],
+  "panels": [
+    { "panel": "door*", "side": [[0.757, 0.90], [0.757, 0.45], [0.735, 0.36], [0.66, 0.30], [-0.42, 0.30], [-0.53, 0.40], [-0.595, 0.55], [-0.60, 0.93], [-0.50, 0.93], [-0.42, 1.27], [0.12, 1.27], [0.25, 1.23], [0.66, 0.90]], "not": ["trim", "under", "interior"] },
+    { "panel": "fender*", "side": [[0.757, 0.36], [0.757, 0.93], [1.0, 0.96], [1.90, 0.76], [1.90, 0.585], [1.3, 0.585], [0.95, 0.345]], "top": [[0.715, 0.95], [0.66, 1.9], [1.1, 1.9], [1.1, 0.6], [0.73, 0.6]] },
+    { "panel": "hood", "top": [[0, 0.97], [0.5, 0.90], [0.71, 0.80], [0.715, 1.0], [0.66, 1.9], [0.38, 2.16], [0, 2.25]], "box": { "y": [0.645, null] } },
+    { "panel": "bumperF", "side": [[1.60, 0.585], [2.13, 0.585], [2.13, 0.655], [2.6, 0.655], [2.6, 0.05], [1.60, 0.05]] },
+    { "panel": "bumperR", "side": [[-2.6, 0.695], [-2.09, 0.69], [-2.085, 0.65], [-1.55, 0.595], [-1.45, 0.5], [-1.6, 0.1], [-2.6, 0.1]] },
+    { "panel": "skirt*", "side": [[0.97, 0.35], [0.66, 0.355], [0.64, 0.295], [-0.42, 0.295], [-0.52, 0.37], [-0.97, 0.37], [-0.97, 0.1], [0.97, 0.1]] },
+    { "panel": "roof", "top": [[0, 0.27], [0.46, 0.20], [0.46, -0.93], [0, -0.93]], "margin": 0.035 }
+  ],
+  "structure": { "at": "front", "engine": "I6", "turbo": 2, "seats": 4 },
+  "cabin": { "drive": "R" },
+  "plates": { "style": "jp" }
+}

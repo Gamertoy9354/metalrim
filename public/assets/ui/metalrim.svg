@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 68" fill="#f6f3eb" fill-rule="evenodd">
+  <title>Metalrim</title>
+  <g transform="translate(17 2) skewX(-14)">
+    <path id="m" d="M0 64V0H21L34 32 47 0H68V64H51V26L39 55H29L17 26V64Z"/>
+    <path d="M74 0H128V14H92V25H123V38H92V50H128V64H74Z"/>
+    <path d="M133 0H189V15H170V64H152V15H133Z"/>
+    <path d="M174 64L199 0H224L249 64H230L226 52H197L193 64ZM202 38H221L211.5 12Z"/>
+    <path d="M252 0H270V49H301V64H252Z"/>
+    <path d="M306 64V0H356L367 10V32L356 42L371 64H350L337 44H324V64ZM324 14V30H346L349 27V17L346 14Z"/>
+    <path d="M375 0H393V15H375ZM375 49H393V64H375Z"/>
+    <g stroke="#f6b549" stroke-width="4" fill="none">
+      <circle cx="384" cy="32" r="13"/>
+      <path d="M384 19V32L372 28M396 28L384 32 376 42M384 32L392 42"/>
+    </g>
+    <use href="#m" x="398"/>
+  </g>
+</svg>

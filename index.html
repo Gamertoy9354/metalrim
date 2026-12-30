@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>METALRIM</title>
+<meta name="description" content="Own the night in Rim City. Open-world street racing in your browser: weave through traffic, drift the pass, build your car.">
+<meta name="theme-color" content="#0E0F12">
+<link rel="icon" href="./assets/ui/favicon.svg" type="image/svg+xml">
+<style>
+  html, body { margin: 0; height: 100%; background: #0E0F12; color: #EDEAE4; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body { font-family: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif; }
+  canvas { display: block; outline: none; touch-action: none; }
+  #app { position: fixed; inset: 0; }
+  #boot { position: fixed; inset: 0; z-index: 100; display: grid; align-content: end; padding: clamp(24px, 6vmin, 72px); background:
+    radial-gradient(120% 70% at 78% 8%, rgba(142, 59, 122, .16), transparent 60%), radial-gradient(90% 60% at 12% 0%, rgba(63, 91, 216, .10), transparent 60%), #0E0F12; transition: opacity .7s ease, visibility 0s .7s; }
+  #boot.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+  #boot-rim { position: absolute; right: clamp(-120px, -6vw, -40px); top: 50%; width: min(78vh, 60vw); aspect-ratio: 1; translate: 0 -54%; opacity: .9; }
+  #boot-rim g { transform-origin: 50% 50%; animation: rim 2.4s linear infinite; }
+  @keyframes rim { to { transform: rotate(360deg); } }
+  #boot-name { font-size: clamp(56px, 13vmin, 150px); font-weight: 700; letter-spacing: -.02em; line-height: .86; margin: 0 0 clamp(18px, 4vmin, 40px); position: relative; }
+  #boot-row { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; font-size: 18px; color: #8A939E; position: relative; }
+  #boot-num { font-variant-numeric: tabular-nums; color: #EDEAE4; font-size: 22px; }
+  #boot-track { height: 4px; margin-top: 10px; background: #1B1E24; position: relative; overflow: hidden; }
+  #boot-bar { position: absolute; inset: 0; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, #E8B04B, #C7633C 28%, #8E3B7A 55%, #3F5BD8 80%, #4FB6E8); transition: transform .25s ease-out; }
+  #boot-detail { margin: 14px 0 0; color: #8A939E; font-size: 17px; max-width: 60ch; min-height: 1.3em; position: relative; }
+  #boot.failed #boot-bar { background: #FF3B30; } #boot.failed #boot-rim g { animation: none; } #boot.failed #boot-text { color: #EDEAE4; }
+  @media (prefers-reduced-motion: reduce) { #boot-rim g { animation-duration: 12s; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="boot" role="status" aria-live="polite">
+  <svg id="boot-rim" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <defs><linearGradient id="heat" x1="60" y1="40" x2="340" y2="360" gradientUnits="userSpaceOnUse"><stop stop-color="#E8B04B"/><stop offset=".28" stop-color="#C7633C"/><stop offset=".55" stop-color="#8E3B7A"/><stop offset=".8" stop-color="#3F5BD8"/><stop offset="1" stop-color="#4FB6E8"/></linearGradient></defs>
+    <circle cx="200" cy="200" r="192" stroke="#1B1E24" stroke-width="14"/><circle cx="200" cy="200" r="168" stroke="url(#heat)" stroke-width="5"/>
+    <g stroke="url(#heat)" stroke-width="5" stroke-linejoin="round"><path d="M188 158 172 40M212 158 228 40M239 176 346 124M248 201 361 172M243 230 329 312M222 249 281 351M178 249 119 351M157 230 71 312M152 201 39 172M161 176 54 124"/><circle cx="200" cy="200" r="46"/><circle cx="200" cy="200" r="16"/></g>
+  </svg>
+  <h1 id="boot-name">METALRIM</h1>
+  <div id="boot-row"><span id="boot-text">Starting</span><span id="boot-num">000</span></div>
+  <div id="boot-track"><div id="boot-bar"></div></div>
+  <p id="boot-detail"></p>
+</div>
+<noscript>METALRIM needs JavaScript and WebGL 2.</noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

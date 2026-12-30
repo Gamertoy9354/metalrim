@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.vite/
+.vercel/
+.lock/
+shots/
+assets-src/
+*.log
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+
+# Local coordination notes and source-model research
+/docs/tasks/
+/docs/STATUS.md
+/docs/CARS.md
+/docs/ARCHITECTURE.md
