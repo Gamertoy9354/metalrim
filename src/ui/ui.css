@@ -60,9 +60,18 @@
 #menus nav button.primary:after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--heat) }
 #menus[aria-busy] nav { opacity: .65; cursor: progress }
 #menus.controls, #menus.map, #menus.credits { background: #090c12dc }
-#menus.controls .stack, #menus.credits .stack { width: min(62vw,78vh) }
+#menus.controls .stack { width: min(62vw,78vh) }
+#menus.credits .stack { width: min(88vw,135vh) }
 #menus.credits p { text-transform: none; margin: 0 0 1.5vh; line-height: 1.4; color: #cdd1da }
-#menus.credits nav button { height: calc(var(--row) * .91); font-size: .91em }
+#menus.credits nav p { grid-column: 1 / -1 }
+#menus.starter .stack { width: min(56vw,96vh) }
+#menus.starter nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.2vh }
+#menus.starter nav button { height: 5.6vh; min-height: 0 }
+#menus.starter nav button:last-child { grid-column: 1 / -1; margin-top: 1.2vh }
+#menus.credits nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.6vh }
+#menus.credits h1 { margin-bottom: 1.6vh }
+#menus.credits nav button { height: 3.8vh; min-height: 0; font-size: min(1.55vh, .86em); padding-top: 0; padding-bottom: 0 }
+#menus.credits nav button:last-child { grid-column: 1 / -1; margin-top: 1.2vh; height: 5vh }
 .guide { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 1.7vh .65em; margin-bottom: 3vh; font-size: .95em }
 .guide span { color: #bac0ca }
 .guide b:last-child, .guide b:nth-child(3n) { color: var(--gold) }
@@ -276,3 +285,6 @@
  #touch.manual [data-action=nitro] {bottom:calc(4vh + 2 * var(--gap))}
  #menus.stats .stack {top:8vh}
 }
+
+/* The credit the map licence asks for. */
+#menus .map-credit { position: absolute; right: var(--pad); bottom: 8.6vh; padding: .2em .5em; background: #0b1119c0; z-index: 2; font-size: .72em; color: #b9c2d0; text-transform: none }

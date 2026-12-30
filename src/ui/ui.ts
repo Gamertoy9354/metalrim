@@ -1,3 +1,4 @@
+import { currentMap, MAPS, switchMap } from '../world/core/maps.ts';
 import type { Game } from '../core/contracts/game.ts';
 import type { FlowApi, ScreenName, UiApi, VehiclesApi } from '../core/contracts/systems.ts';
 import type { CameraSystem } from '../camera/camera.ts';
@@ -10,7 +11,9 @@ import { display, distance, formatTime, speedLabel } from '../gameplay/activitie
 import { MEDAL_NAME } from '../gameplay/economy.ts';
 import { defaultConfig } from '../vehicles/config.ts';
 import { CARS } from '../vehicles/specs.ts';
-import credits from '../../docs/credits/cars.json';
+import carCredits from '../../docs/credits/cars.json';
+import trafficCredits from '../../docs/credits/traffic.json';
+const credits = [...carCredits, ...trafficCredits];
 import { GraphicsMenu } from './graphics.ts';
 import { Hud } from './hud.ts';
 import { workshop } from './workshop.ts';
@@ -109,7 +112,7 @@ export class UiSystem implements UiApi {
     this.selected = 0;
     this.panel.hidden = false;
     this.panel.className = this.screen;
-    this.panel.innerHTML = `<div class="rail"><span>Caldera Island</span><span>Free drive</span></div>
+    this.panel.innerHTML = `<div class="rail"><span>${currentMap.name}</span><span>Free drive</span></div>
       <div class="stack"><h1></h1><nav aria-label="Game menu"></nav></div>
       <footer></footer>`;
     if(this.screen==='events'||this.screen==='results'){
@@ -129,6 +132,13 @@ export class UiSystem implements UiApi {
     }
   }
 
+  /** Buttons to move for one step up or down: two in the two-column lists, except next to the wide last button. */
+  private stride(dir: number): number {
+    if (getComputedStyle(this.menu).display !== 'grid') return 1;
+    const last = this.buttons.length - 1, i = this.selected;
+    if (dir > 0) return i === last ? 1 : Math.min(2, last - i);
+    return i < 2 ? i + 1 : i === last ? 1 : 2;
+  }
   private legend(): void {
     const foot = this.panel.querySelector('footer');
     if (!foot) return;
@@ -176,15 +186,19 @@ export class UiSystem implements UiApi {
         if (paused && races?.live) {
           this.row('Restart',()=>void races.restart());
           this.row('Leave event',()=>{races.cancel();this.flow.pause(false);});
-          this.row('Island map',()=>this.open('map'));
+          this.row('Map',()=>this.open('map'));
         } else if (paused) {
-          this.row('Island map', () => this.open('map'));
+          this.row('Map', () => this.open('map'));
           this.row('Reset to road', () => { this.game.get<VehiclesApi>('vehicles')?.resetToRoad(); this.back(); });
         } else this.row('Choose car', () => this.open('starter'), String(carList.length).padStart(2, '0') + ' cars');
         const destinations=()=>{
           if(!races?.live && races?.courses.length)this.row('Events',()=>this.open('events'),races.courses.length+' routes');
           if(!races?.live && g.get('garage'))this.row('Garage',()=>void this.flow.garage());
         };
+        if(!paused){
+          const next=MAPS[(MAPS.indexOf(currentMap)+1)%MAPS.length];
+          this.row('Location',()=>switchMap(next.id),currentMap.name+'  ⇄');
+        }
         if(!paused) destinations();
         this.row('Controls', () => this.open('controls'));
         this.row('Settings', () => this.open('settings'));
@@ -295,15 +309,16 @@ export class UiSystem implements UiApi {
         break;
       }
       case 'credits': {
-        this.layout('Car credits');
+        this.layout('Credits');
         const note = document.createElement('p');
-        note.textContent = 'Models adapted for Metalrim with new materials, vehicle parts and detail levels.';
+        note.textContent = 'San Francisco is built from OpenStreetMap data (ODbL) and Terrarium elevation tiles. Models adapted for Metalrim with new materials, vehicle parts and detail levels.';
         this.menu.append(note);
         for (const credit of credits) {
           const link = new URL(credit.url);
           if (link.protocol !== 'https:') continue;
           this.row(credit.title, () => window.open(link.href, '_blank', 'noopener,noreferrer'), credit.author + ' ↗');
         }
+        this.row('© OpenStreetMap contributors', () => window.open('https://www.openstreetmap.org/copyright', '_blank', 'noopener,noreferrer'), 'San Francisco map ↗');
         this.row('Creative Commons', () => window.open('https://creativecommons.org/licenses/by/4.0/', '_blank', 'noopener,noreferrer'), 'CC BY 4.0 ↗');
         this.row('Back', () => this.back());
         break;
@@ -423,16 +438,21 @@ export class UiSystem implements UiApi {
         break;
       }
       case 'map': {
-        this.layout('Island map');
+        this.layout('Map');
         const map = document.createElement('canvas');
         map.width = map.height = 1200;
-        map.setAttribute('aria-label', 'North-up island map with your position in blue');
+        map.setAttribute('aria-label', 'North-up map with your position in blue');
         const atlas=this.hud.map,player=g.player!.state.pos;
         atlas.draw(map,true);this.panel.append(map);
         const info=document.createElement('p');
         const label=gps?.target?.label;
         info.textContent=races?.live?.label??(label?label+' • '+distance(gps!.remaining,mph):'Tap a marker or road to navigate. Drag to pan.');
         this.menu.append(info);
+        if(currentMap.credit){
+          const credit=document.createElement('small');
+          credit.className='map-credit';credit.textContent=currentMap.credit;
+          this.panel.append(credit);
+        }
         const cycle=(n:number,i:number,dir:number)=>(i+dir+n)%n;
         const zoomIndex=this.buttons.length;
         const zoomText=()=>atlas.zoom+'×';
@@ -451,9 +471,9 @@ export class UiSystem implements UiApi {
           if(target&&target.d<r)route(target.o.x,target.o.z,target.o.name);
           else{
             const hit={edge:0,x:0,y:0,z:0,heading:0,along:0,lateral:0,onRoad:false,dist:0};
-            if(!g.world!.roads.nearest(x,z,Math.max(60,r),hit)){this.toast('Select a road on the island');return;}
+            if(!g.world!.roads.nearest(x,z,Math.max(60,r),hit)){this.toast('Select a road on the map');return;}
             const spot=g.world!.roads.safeSpot(hit.x,hit.z,undefined,hit.y);
-            if(Math.hypot(spot.x-x,spot.z-z)>Math.max(250,2*r)){this.toast('Select a road on the island');return;}
+            if(Math.hypot(spot.x-x,spot.z-z)>Math.max(250,2*r)){this.toast('Select a road on the map');return;}
             route(spot.x,spot.z,g.world!.data.districts[g.world!.districtAt(spot.x,spot.z)]?.name??'Waypoint');
           }
           this.open('map');
@@ -586,8 +606,10 @@ export class UiSystem implements UiApi {
     if (input.pressed('uiBack') || (g.mode === 'pause' && input.pressed('pause')) ||
         (this.screen === 'map' && input.pressed('map')) || (this.screen === 'photo' && input.pressed('photo'))) this.back();
     else if((input.pressed('uiLeft')||input.pressed('uiRight')) && (this.adjust.has(this.selected)||this.adjust.has(-1))) (this.adjust.get(this.selected)??this.adjust.get(-1))!(input.pressed('uiLeft')?-1:1);
-    else if (input.pressed('uiUp') || input.pressed('uiLeft')) this.focus(this.selected - 1);
-    else if (input.pressed('uiDown') || input.pressed('uiRight')) this.focus(this.selected + 1);
+    else if (input.pressed('uiUp')) this.focus(this.selected - this.stride(-1));
+    else if (input.pressed('uiLeft')) this.focus(this.selected - 1);
+    else if (input.pressed('uiDown')) this.focus(this.selected + this.stride(1));
+    else if (input.pressed('uiRight')) this.focus(this.selected + 1);
     else if (input.pressed('uiOk')) this.buttons[this.selected]?.click();
   }
 

@@ -14,7 +14,7 @@ import type { RoadNetwork } from '../world/roads/network.ts';
 import { StreetIndex, type StreetSpace } from '../world/core/streets.ts';
 import { edgeAt } from '../world/core/features.ts';
 import { lanesOf, type Pose, Walker } from '../world/roads/walker.ts';
-import { centreZ, trafficModels, type TrafficModel } from './models.ts';
+import { centreZ, loadTraffic, trafficModels, type TrafficModel } from './models.ts';
 import { blobsMaterial, trafficMaterial } from './shader.ts';
 
 const MAX = 124, clamp = (v: number, a: number, b: number): number => (v < a ? a : v > b ? b : v), pose = (): Pose => ({ x: 0, y: 0, z: 0, fx: 0, fz: 1 });
@@ -31,10 +31,11 @@ export class TrafficSystem implements TrafficApi {
   private parkTimer=0;
   private sedans:number[]=[];
   readonly name = 'traffic'; readonly views: TrafficCar[] = []; density = 1; private game!: Game; private net!: RoadNetwork; private phys!: PhysicsWorld; private models = trafficModels(); private meshes: { mesh: InstancedMesh; col: InstancedBufferAttribute; lamp: InstancedBufferAttribute; fx: InstancedBufferAttribute; d1: InstancedBufferAttribute; d2: InstancedBufferAttribute; n: number }[][] = []; private blobs!: InstancedMesh; private sig = new Map<number, number>(); private hit: RoadHit = { edge: 0, dist: 0, along: 0, lateral: 0, x: 0, y: 0, z: 0, heading: 0, onRoad: false }; private pool: TrafficCar[][] = []; private spawnT = 0; private t = 0; private total = 0; private horn = { id: 0, on: true };
-  init(game: Game): void {
+  async init(game: Game): Promise<void> {
+    await loadTraffic();
     this.game = game; this.phys = game.get<PhysicsWorld>('physics')!; this.net = game.world!.roads as unknown as RoadNetwork; const I = this.net.I, arms = armsOf(I); for (const n of I.nodes) { if (n.c !== 1) continue; const l = arms.get(n.id) ?? [], ref = l[0]; if (!ref) continue; for (const a of l) this.sig.set(a.e * 2 + a.end, n.id * 2 + (Math.abs(a.fx * ref.fx + a.fz * ref.fz) > 0.7 ? 0 : 1)); }
     this.parking=new StreetIndex(I,true);
-    this.sedans=this.models.map((m,i)=>m.kind==='civil'&&m.half[2]<2.6?i:-1).filter(i=>i>=0);
+    this.sedans=this.models.map((m,i)=>m.kind==='civil'&&m.weight>0&&m.half[2]<2.6?i:-1).filter(i=>i>=0);
     game.settings.onChange(k=>{
       if(k==='traffic'||k==='parked'){
         this.parkTimer=0;this.spawnT=0;

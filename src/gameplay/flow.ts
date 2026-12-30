@@ -6,6 +6,7 @@ import type { ActivitiesApi, AudioApi, CameraApi, FlowApi, GarageApi, GpsApi, Sc
 import type { CarConfig, DriverInput } from '../core/contracts/vehicle.ts';
 import type { Poi } from '../core/contracts/world.ts';
 import type { ActivitySystem } from './activities/activities.ts';
+import { currentMap } from '../world/core/maps.ts';
 
 /** Fills a driver input so that the car follows the road by itself (src/world/roads/autopilot.ts). */
 interface AutopilotLike { update(car: unknown, dt: number, out: DriverInput): void; roam?(): void }
@@ -33,9 +34,10 @@ export class FlowSystem implements FlowApi, GameSystem {
   }
   private startPose(): { x: number; y: number | undefined; z: number; yaw: number } {
     const at = this.url.get('pos')?.split(',').map(Number); if (at && at.length >= 2 && at.every(Number.isFinite)) return { x: at[0]!, y: undefined, z: at[1]!, yaw: ((at[2] ?? 0) * Math.PI) / 180 };
-    const s = this.game.save.p.pos; if (s) return s;
+    const s = this.game.save.p.pos; if (s && (s.map ?? 'caldera') === currentMap.id) return s;
     const spawn = this.game.world?.data.pois.find((q: Poi) => q.kind === 'spawn'); return spawn ? { x: spawn.x, y: spawn.y, z: spawn.z, yaw: spawn.yaw } : { x: 0, y: undefined, z: 1150, yaw: 0 };
   }
+  private idle = 0;
   private async place(x: number, z: number, yaw: number, speed: number, y?: number): Promise<void> {
     const { world } = this.game, vehicles = this.vehicles; if (!world) return;
     await world.warp(x, z, (f) => (globalThis as any).__progress?.(f));
@@ -117,6 +119,15 @@ export class FlowSystem implements FlowApi, GameSystem {
       // Keep traffic out of the moving title camera and the handover lane.
       const s = game.player.state;
       game.get<TrafficApi>('traffic')?.clear(s.pos.x, s.pos.z, 13);
+      // Dead end or stuck behind something: carry on in another part of town.
+      this.idle = s.speed < 2 && !game.paused ? this.idle + real : 0;
+      if (this.idle > 4 && !this.busy) {
+        this.idle = 0;
+        void this.once(async () => {
+          const spawns = game.world?.data.pois.filter((q: Poi) => q.kind === 'spawn' && Math.hypot(q.x - s.pos.x, q.z - s.pos.z) > 400) ?? [], at = spawns[Math.floor(Math.random() * spawns.length)];
+          if (at) { await this.ui?.fade(1, 300); await this.place(at.x, at.z, at.yaw, 22, at.y); if (game.mode === 'title') await this.autopilot(true); await this.ui?.fade(0, 600); }
+        });
+      }
     }
     if (game.mode === 'drive' || game.mode === 'event' || game.mode === 'crash') {
       if(input.context==='none')return;
@@ -125,7 +136,7 @@ export class FlowSystem implements FlowApi, GameSystem {
         if(events?.live)events.reset(); else this.vehicles?.resetToRoad();
       } else if(input.pressed('interact') && game.mode==='drive' && !game.get<ActivitiesApi>('activities')?.offer) void this.garage();
       this.saveTimer += real; const s = game.player?.state;
-      if (this.saveTimer > 5 && s && s.grounded === 4 && game.mode === 'drive') { this.saveTimer = 0; const { p } = game.save; p.pos = { x: s.pos.x, y: s.pos.y, z: s.pos.z, yaw: s.yaw }; p.stats.time += 5; game.save.touch(); }
+      if (this.saveTimer > 5 && s && s.grounded === 4 && game.mode === 'drive') { this.saveTimer = 0; const { p } = game.save; p.pos = { x: s.pos.x, y: s.pos.y, z: s.pos.z, yaw: s.yaw, map: currentMap.id }; p.stats.time += 5; game.save.touch(); }
     }
   }
 }

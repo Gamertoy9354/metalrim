@@ -4,6 +4,8 @@ import type { GpsSystem } from '../gameplay/gps.ts';
 import type { World } from '../world/core/world.ts';
 import { HALF, TN, type Island } from '../world/core/data.ts';
 
+/** Biomes shown as parks on the map of a real city: grass, dry grass, forest. */
+const GREEN = [2, 3, 4];
 // Bake once from the same heightfield and road samples as the streaming world.
 // The HUD then only needs a rotating crop, even in dense city blocks.
 function atlas(I: Island): HTMLCanvasElement {
@@ -19,6 +21,7 @@ function atlas(I: Island): HTMLCanvasElement {
     image.data[i] = h > 0 ? 35 + hill : 12;
     image.data[i + 1] = h > 0 ? 42 + hill : 24;
     image.data[i + 2] = h > 0 ? 50 + hill : 36;
+    if (h > 0 && I.city && GREEN.includes(I.biome[j])) { image.data[i] -= 6; image.data[i + 1] += 20; image.data[i + 2] -= 6; }
     image.data[i + 3] = 255;
   }
   l.putImageData(image, 0, 0);
@@ -170,10 +173,14 @@ export class IslandMap {
       ctx.strokeStyle = '#0e0f12';
       ctx.lineWidth = 6;
       ctx.lineJoin = 'round';
+      const taken: [number, number, number][] = [];
       for (const d of this.game.world!.data.districts) {
         if (this.zoom>2 || this.filter!=='All'||d.kind === 'wild' || d.kind === 'park') continue;
         const label = d.name.toUpperCase();
-        const y = d.z * scale + (d.kind === 'midtown' ? -38 : 0);
+        const y = d.z * scale + (d.kind === 'midtown' ? -38 : 0), half = ctx.measureText(label).width / 2 + 8;
+        // Names that would run into one already written wait for a closer zoom.
+        if (taken.some((t) => Math.abs(t[1] - y) < 27 && Math.abs(t[0] - d.x * scale) < t[2] + half)) continue;
+        taken.push([d.x * scale, y, half]);
         ctx.strokeText(label, d.x * scale, y);
         ctx.fillText(label, d.x * scale, y);
       }

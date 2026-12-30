@@ -1,0 +1,595 @@
+{
+ "id": "t-taxi",
+ "source": "5c17c582",
+ "frame": {
+  "up": "+y",
+  "forward": "-x",
+  "wheelbase": 2.55
+ },
+ "wheels": {},
+ "rules": [
+  {
+   "mat": "Bodycolor",
+   "slot": "paint",
+   "note": "seen on hood, doors, roof"
+  },
+  {
+   "mat": "UCB_GLASS_CLEAN",
+   "slot": "glass",
+   "note": "glass by name"
+  },
+  {
+   "mat": "UCB_BOTTOM",
+   "slot": "under",
+   "note": "material name"
+  },
+  {
+   "mat": "krmlgtbdy85_headlights",
+   "slot": "lampInd",
+   "note": "glass, amber"
+  },
+  {
+   "mat": "Numberplates_dif",
+   "drop": true,
+   "note": "number plate (ours are generated) by name"
+  },
+  {
+   "mat": "GENERIC_BADGES",
+   "drop": true,
+   "note": "badge by name"
+  },
+  {
+   "mat": "GEN4DR_INTERIOR",
+   "slot": "interior",
+   "note": "material name"
+  },
+  {
+   "mat": "Material_26",
+   "slot": "metal",
+   "note": "hidden"
+  },
+  {
+   "comp": [
+    "p7.0",
+    "p7.1",
+    "p8.0",
+    "p8.1"
+   ],
+   "slot": "lens",
+   "note": "glass, front end"
+  },
+  {
+   "comp": [
+    "p9.0",
+    "p9.1"
+   ],
+   "slot": "lampTail",
+   "note": "glass, red, rear"
+  },
+  {
+   "comp": [
+    "p11.0",
+    "p11.1"
+   ],
+   "slot": "lampHead",
+   "note": "bright, behind a lamp glass"
+  },
+  {
+   "mat": "UCB_BOTTOM",
+   "box": {
+    "z": [
+     1.38,
+     null
+    ]
+   },
+   "per": "face",
+   "tex": {
+    "hue": [
+     0.045,
+     0.13
+    ],
+    "sat": [
+     0.6,
+     1
+    ],
+    "val": [
+     0.22,
+     1
+    ]
+   },
+   "slot": "lampInd",
+   "note": "amber in the texture"
+  },
+  {
+   "mat": "krmlgtbdy85_headlights",
+   "box": {
+    "z": [
+     null,
+     -1.48
+    ]
+   },
+   "per": "face",
+   "tex": {
+    "hue": [
+     0.955,
+     0.04
+    ],
+    "sat": [
+     0.6,
+     1
+    ],
+    "val": [
+     0.22,
+     1
+    ]
+   },
+   "slot": "lampTail",
+   "note": "red in the texture"
+  },
+  {
+   "mat": "krmlgtbdy85_headlights",
+   "box": {
+    "z": [
+     1.38,
+     null
+    ]
+   },
+   "per": "face",
+   "tex": {
+    "hue": [
+     0.045,
+     0.13
+    ],
+    "sat": [
+     0.6,
+     1
+    ],
+    "val": [
+     0.22,
+     1
+    ]
+   },
+   "slot": "lampInd",
+   "note": "amber in the texture"
+  },
+  {
+   "mat": "krmlgtbdy85_headlights",
+   "box": {
+    "z": [
+     null,
+     -1.48
+    ]
+   },
+   "per": "face",
+   "tex": {
+    "hue": [
+     0.045,
+     0.13
+    ],
+    "sat": [
+     0.6,
+     1
+    ],
+    "val": [
+     0.22,
+     1
+    ]
+   },
+   "slot": "lampInd",
+   "note": "amber in the texture"
+  },
+  {
+   "mat": "Material_26",
+   "box": {
+    "z": [
+     1.38,
+     null
+    ]
+   },
+   "per": "face",
+   "tex": {
+    "hue": [
+     0.045,
+     0.13
+    ],
+    "sat": [
+     0.6,
+     1
+    ],
+    "val": [
+     0.22,
+     1
+    ]
+   },
+   "slot": "lampInd",
+   "note": "amber in the texture"
+  },
+  {
+   "comp": [
+    "p26.4",
+    "p48.4"
+   ],
+   "panel": "mirror*"
+  },
+  {
+   "comp": [
+    "p30.0",
+    "p31.1",
+    "p31.2"
+   ],
+   "panel": "wing",
+   "note": "rear wing, check it"
+  },
+  {
+   "comp": [
+    "p59.4",
+    "p59.33"
+   ],
+   "drop": true,
+   "note": "maker emblem"
+  }
+ ],
+ "panels": [
+  {
+   "panel": "door*",
+   "side": [
+    [
+     0.765,
+     0.505
+    ],
+    [
+     0.765,
+     0.769
+    ],
+    [
+     0.749,
+     0.845
+    ],
+    [
+     0.739,
+     0.892
+    ],
+    [
+     0.725,
+     1.042
+    ],
+    [
+     0.255,
+     1.334
+    ],
+    [
+     0.098,
+     1.302
+    ],
+    [
+     -0.058,
+     1.386
+    ],
+    [
+     -0.215,
+     1.39
+    ],
+    [
+     -0.255,
+     0.892
+    ],
+    [
+     -0.255,
+     0.845
+    ],
+    [
+     -0.259,
+     0.505
+    ],
+    [
+     -0.199,
+     0.473
+    ],
+    [
+     0.735,
+     0.473
+    ]
+   ],
+   "margin": 0.045,
+   "not": [
+    "trim",
+    "under",
+    "interior"
+   ]
+  },
+  {
+   "panel": "fender*",
+   "side": [
+    [
+     0.765,
+     0.525
+    ],
+    [
+     0.765,
+     0.505
+    ],
+    [
+     0.765,
+     0.769
+    ],
+    [
+     0.749,
+     0.845
+    ],
+    [
+     0.749,
+     0.952
+    ],
+    [
+     0.833,
+     0.982
+    ],
+    [
+     -2.47,
+     0.901
+    ],
+    [
+     1.673,
+     0.533
+    ],
+    [
+     1.553,
+     0.533
+    ],
+    [
+     1.275,
+     0.483
+    ],
+    [
+     0.929,
+     0.525
+    ]
+   ],
+   "top": [
+    [
+     0.734,
+     0.699
+    ],
+    [
+     0.734,
+     0.985
+    ],
+    [
+     0.734,
+     1.305
+    ],
+    [
+     0.734,
+     -2.31
+    ],
+    [
+     1.241,
+     -2.31
+    ],
+    [
+     1.241,
+     0.645
+    ]
+   ],
+   "slots": [
+    "paint",
+    "paint2",
+    "carbon",
+    "trim",
+    "chrome",
+    "lampInd"
+   ]
+  },
+  {
+   "panel": "hood",
+   "top": [
+    [
+     0,
+     0.909
+    ],
+    [
+     0.42,
+     0.877
+    ],
+    [
+     0.73,
+     0.985
+    ],
+    [
+     0.73,
+     1.305
+    ],
+    [
+     0.462,
+     0.859
+    ],
+    [
+     0.336,
+     0.889
+    ],
+    [
+     0,
+     0.909
+    ]
+   ],
+   "box": {
+    "y": [
+     0.816,
+     null
+    ]
+   },
+   "margin": 0.045
+  },
+  {
+   "panel": "bumperF",
+   "side": [
+    [
+     1.315,
+     0.533
+    ],
+    [
+     1.553,
+     0.533
+    ],
+    [
+     1.673,
+     0.533
+    ],
+    [
+     -2.41,
+     0.673
+    ],
+    [
+     -2.01,
+     0.673
+    ],
+    [
+     -2.01,
+     0
+    ],
+    [
+     1.315,
+     0
+    ]
+   ],
+   "margin": 0.05
+  },
+  {
+   "panel": "trunk",
+   "top": [
+    [
+     0,
+     -1.743
+    ],
+    [
+     0.605,
+     -1.743
+    ],
+    [
+     0.589,
+     2.199
+    ],
+    [
+     0.589,
+     1.899
+    ],
+    [
+     0,
+     1.899
+    ]
+   ],
+   "box": {
+    "y": [
+     0.573,
+     null
+    ]
+   },
+   "margin": 0.08
+  },
+  {
+   "panel": "bumperR",
+   "side": [
+    [
+     -1.315,
+     0.573
+    ],
+    [
+     -1.535,
+     0.573
+    ],
+    [
+     -1.655,
+     0.573
+    ],
+    [
+     2.199,
+     0.573
+    ],
+    [
+     1.799,
+     0.573
+    ],
+    [
+     1.799,
+     0
+    ],
+    [
+     -1.315,
+     0
+    ]
+   ],
+   "margin": 0.05
+  },
+  {
+   "panel": "skirt*",
+   "side": [
+    [
+     0.964,
+     0.521
+    ],
+    [
+     0.775,
+     0.521
+    ],
+    [
+     0.735,
+     0.469
+    ],
+    [
+     -0.199,
+     0.469
+    ],
+    [
+     -0.269,
+     0.521
+    ],
+    [
+     -0.978,
+     0.521
+    ],
+    [
+     -0.978,
+     0
+    ],
+    [
+     0.964,
+     0
+    ]
+   ],
+   "margin": 0.03
+  },
+  {
+   "panel": "roof",
+   "top": [
+    [
+     0,
+     0.226
+    ],
+    [
+     0.53,
+     0.176
+    ],
+    [
+     0.53,
+     -1.095
+    ],
+    [
+     0,
+     -1.145
+    ]
+   ],
+   "margin": 0.04
+  }
+ ],
+ "structure": {
+  "at": "front",
+  "engine": "I6",
+  "seats": 4
+ },
+ "cabin": {
+  "drive": "L"
+ },
+ "plates": {
+  "style": "eu"
+ }
+}

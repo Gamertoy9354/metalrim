@@ -1,4 +1,5 @@
 import type { Game } from '../core/contracts/game.ts';
+import { currentMap } from '../world/core/maps.ts';
 import { IslandMap } from './map.ts';
 import type { ActivitySystem } from '../gameplay/activities/activities.ts';
 import type { GpsApi } from '../core/contracts/systems.ts';
@@ -141,7 +142,7 @@ export class Hud {
       this.missions();
       this.map.draw(this.mini);
       const w = g.world, p = g.save.p;
-      const district = w?.data.districts[w.districtAt(s.pos.x, s.pos.z)]?.name ?? 'Caldera Island';
+      const district = w?.data.districts[w.districtAt(s.pos.x, s.pos.z)]?.name ?? currentMap.name;
       if (this.region.textContent !== district) this.region.textContent = district;
       const balance = `LV ${p.level}   /   ${number.format(p.rep)} REP     ${number.format(p.cash)} CR`;
       if (this.balance.textContent !== balance) this.balance.textContent = balance;

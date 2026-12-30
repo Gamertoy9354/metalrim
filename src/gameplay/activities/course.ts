@@ -1,6 +1,6 @@
 import { Vector3 } from 'three';
 import type { ActivityInfo, Vehicle } from '../../core/contracts/systems.ts';
-import type { Island } from '../../world/core/data.ts';
+import type { Island, MapEvent } from '../../world/core/data.ts';
 import { edgeAt } from '../../world/core/features.ts';
 import { lanes } from '../../world/core/surface.ts';
 
@@ -40,9 +40,12 @@ export class Course {
   step:number;
   info:ActivityInfo;
   rivals:number;
-  constructor(I:Island,def:typeof events[number]){
-    const [id,name,kind,path,start,metres,gold,opponents]=def;
+  constructor(I:Island,def:typeof events[number]|MapEvent){
+    const [id,name,kind,path,start,metres,gold,opponents]=Array.isArray(def)?def:[def.id,def.title,def.kind as Kind,0,0,def.closed?0:def.len,def.gold,def.rivals] as const;
     this.rivals=opponents;
+    if(!Array.isArray(def)){
+      this.width=0;this.grid=0;this.length=def.len;this.step=1;this.follow(def);
+    }else{
     const list=[]; let total=0;
     for(let i=0;i<I.ne;i++) if(I.path[i]===path){list.push({i,start:total});total+=I.len[i];}
     const p=I.profiles[I.ep[list[0].i]];
@@ -69,6 +72,7 @@ export class Course {
       for(let i=-10;i<=10;i++)sum+=offsets[Math.max(0,Math.min(offsets.length-1,j+i))]*(11-Math.abs(i));
       a.x+=a.fz*sum/121;a.z-=a.fx*sum/121;
     }
+    }
     for(let j=this.nodes.length-2;j>=0;j--){
       const a=this.nodes[j], b=this.nodes[Math.min(j+3,this.nodes.length-1)];
       const bend=Math.abs(b.fx*a.fz-b.fz*a.fx)/Math.max(1,Math.hypot(b.x-a.x,b.z-a.z));
@@ -84,6 +88,24 @@ export class Course {
     this.info={id,name,kind,distance:this.length,laps:1,medals,unit,cls:metres>2000 || !metres?'A':'B',best:0,medal:0,minLevel:1,reward:0,
       poi:{id,kind:kind==='drift'?'drift':kind==='drag'?'drag':'race',name,x:first.x,y:first.y,z:first.z,yaw:Math.atan2(first.fx,first.fz),params:{}},
       blurb:opponents?'Beat the field through every gate':kind==='drift'?'Link slides before the finish':kind==='speedzone'?'Keep your average speed high':kind==='delivery'?'Every collision adds time':'Beat the clock through every gate'};
+  }
+  /** Nodes of a course baked into a city map. Twelve lead the start, as on the island. */
+  private follow(def:MapEvent){
+    const p=def.pts,n=p.length/4,count=def.closed?n:n-1;
+    this.step=def.len/count;
+    let half=9;
+    for(let i=0;i<n;i++)half=Math.min(half,p[i*4+3]);
+    this.width=Math.max(3.15,Math.min(5.4,half));
+    this.grid=Math.max(1.5,Math.min(2.4,this.width*.45));
+    const wrap=(i:number)=>def.closed?(i+n*2)%n:Math.max(0,Math.min(n-1,i));
+    for(let j=-12;j<=count;j++){
+      const a=wrap(j-1)*4,b=wrap(j+1)*4,c=wrap(j)*4;
+      let fx=p[b]-p[a],fz=p[b+2]-p[a+2];
+      const l=Math.hypot(fx,fz)||1;fx/=l;fz/=l;
+      // An open course has no road data before its first point: run straight back from it.
+      const back=!def.closed&&j<0?j*this.step:0;
+      this.nodes.push({x:p[c]+fx*back,y:p[c+1],z:p[c+2]+fz*back,fx,fz,limit:80});
+    }
   }
   at(m:number):Node{return this.nodes[Math.max(0,Math.min(this.nodes.length-1,12+Math.round(m/this.step)))];}
   // Cross the gate plane in the forward direction, using the same interpolated pose as the grid.

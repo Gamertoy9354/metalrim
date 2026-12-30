@@ -79,11 +79,11 @@ export class CarVisual implements CarVisualApi {
   }
   private buildKit(): void { if (this.kit) { this.object.remove(this.kit); this.kit.geometry.dispose(); this.kit = null; } const g = buildKit(this.config, this.sidecar); if (g) { this.kit = new Mesh(g, this.mats.body); this.object.add(this.kit); } const fl = this.config.kit.wing !== 'stock' ? 99 : 0, P = this.u.uPanel!.value as Vector4[]; if (!this.damage.detached.includes('wing')) P[11]!.w = fl; }
 
-  private pose(s: VehicleState | null): void {
+  private pose(s: VehicleState | null, dt = 0): void {
     const c = this.config, S = this.sidecar, st = c.stance; for (let i = 0; i < 4; i++) {
       const f = i < 2, L = (i & 1) === 0, w = S.wheels[i]!, ws = s?.wheels[i], off = f ? st.offsetF : st.offsetR, ride = f ? st.rideF : st.rideR, cam = (f ? st.camberF : st.camberR) + (ws?.camber ?? 0); const y = (ws ? this.rise(i, ws) : 0) + w[1]! + (s ? 0 : 0); void ride;
       _e.set(0, (ws?.steer ?? 0) + (L ? 0 : Math.PI), 0, 'YXZ'); _q.setFromEuler(_e); _m.makeRotationZ(L ? -cam : cam); const cq = new Quaternion().setFromRotationMatrix(_m); cq.multiply(_q); _p.set(w[0]! + (L ? off : -off), y, w[2]!); const k = this.wf.r[f ? 0 : 1]!; _s.set(this.wf.w[f ? 0 : 1]!, k, k); if (ws?.detached) _s.setScalar(0); _m.compose(_p, cq, _s); this.wheels.setMatrixAt(i, _m);
-      const a = (ws?.spin ?? 0) % (Math.PI * 2); this.spin.setXYZW(i, L ? a : -a, ws?.brake ?? 0, ws?.omega ?? 0, 0);
+      const a = (ws?.spin ?? 0) % (Math.PI * 2); const om = Math.abs(ws?.omega ?? 0); this.brakeHeat[i] = Math.min(1, Math.max(0, this.brakeHeat[i]! + ((ws?.brake ?? 0) * Math.min(1, om / 130) * 0.55 - this.brakeHeat[i]! * (0.16 + om * 0.0012)) * dt)); this.spin.setXYZW(i, L ? a : -a, this.brakeHeat[i]!, ws?.omega ?? 0, 0);
     } this.wheels.instanceMatrix.needsUpdate = true; this.spin.needsUpdate = true;
   }
   /** set by the vehicle: suspension travel of a wheel in metres */
@@ -91,7 +91,7 @@ export class CarVisual implements CarVisualApi {
   private rise(i: number, _ws: unknown): number { return this.riseOf ? this.riseOf(i) : 0; }
 
   update(s: VehicleState | null, dt: number): void {
-    this.t += dt; const u = this.u, L = this.lamps, lw = u.uLamp!.value as Vector4; lw.set(L.head === 2 ? 1.6 : L.head ? 1 : 0, L.tail ? 1 : 0, L.brake, L.reverse ? 1 : 0); u.uTurn!.value.set(L.left ? 1 : 0, L.right ? 1 : 0); this.pose(s); const st = this.config.stance, ride = (st.rideF + st.rideR) / 2, tilt = Math.atan2(st.rideR - st.rideF, Math.abs(this.sidecar.wheels[0]![2]! * 2)) + st.rake;
+    this.t += dt; const u = this.u, L = this.lamps, lw = u.uLamp!.value as Vector4; lw.set(L.head === 2 ? 1.6 : L.head ? 1 : 0, L.tail ? 1 : 0, L.brake, L.reverse ? 1 : 0); u.uTurn!.value.set(L.left ? 1 : 0, L.right ? 1 : 0); this.pose(s, dt); const st = this.config.stance, ride = (st.rideF + st.rideR) / 2, tilt = Math.atan2(st.rideR - st.rideF, Math.abs(this.sidecar.wheels[0]![2]! * 2)) + st.rake;
     for (const m of [this.body, this.glass, this.kit]) if (m) { m.position.y = ride; m.rotation.x = tilt; }
     const h = s ? Math.max(0, s.airTime > 0.05 ? 1 : 0) : 0; this.blob.visible = !h; const lt = this.config.lights; if (lt.under) { const t = this.t; _c.set(lt.under); let k = 1.1; if (lt.underMode === 'pulse') k = 0.35 + 0.9 * (0.5 + 0.5 * Math.sin(t * 3.2)); else if (lt.underMode === 'rainbow') _c.setHSL((t * 0.12) % 1, 1, 0.5); else if (lt.underMode === 'chase') k = 0.25 + 1.2 * (Math.sin(t * 9) > 0 ? 1 : 0.2); else if (lt.underMode === 'beat') k = 0.3 + 1.3 * this.beat; this.glowU.uGlow.value.copy(_c).multiplyScalar(k * 0.9); this.glow.visible = !h; } else this.glow.visible = false;
   }

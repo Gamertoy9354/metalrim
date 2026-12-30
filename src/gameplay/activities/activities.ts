@@ -5,6 +5,7 @@ import type { World } from '../../world/core/world.ts';
 import type { ProgressSystem } from '../progression.ts';
 import { CARS } from '../../vehicles/specs.ts';
 import { defaultConfig } from '../../vehicles/config.ts';
+import { currentMap } from '../../world/core/maps.ts';
 import { Course, Racer, events, speedLabel } from './course.ts';
 
 const opponents=['Lynx','Sable','Jun','Rook','Vale'];
@@ -52,12 +53,12 @@ export class ActivitySystem implements ActivitiesApi {
   init(g:Game){
     this.game=g;
     const island=g.get<World>('world')?.I; if(!island)return;
-    for(const def of events){
+    for(const def of island.events??events){
       const c=new Course(island,def);
       this.courses.push(c);this.all.push(c.info);
     }
     for(const poi of island.pois) if(poi.kind==='speedtrap'){
-      this.all.push({id:poi.id,poi:{...poi,kind:'speedtrap',params:{}},name:'Radar '+String(this.all.length-events.length+1).padStart(2,'0'),kind:'speedtrap',distance:0,laps:1,medals:[100,160,220],unit:'kmh',cls:'C',minLevel:1,reward:0,best:0,medal:0,blurb:'Pass the radar at speed'});
+      this.all.push({id:poi.id,poi:{...poi,kind:'speedtrap',params:{}},name:'Radar '+String(this.all.length-this.courses.length+1).padStart(2,'0'),kind:'speedtrap',distance:0,laps:1,medals:[100,160,220],unit:'kmh',cls:'C',minLevel:1,reward:0,best:0,medal:0,blurb:'Pass the radar at speed'});
     }
     this.refresh();
     g.events.on('impact',e=>{if(this.live?.phase==='run'&&this.course?.info.kind==='delivery'&&e.id===g.player?.id&&e.info.dv>1.8){this.penalty+=3;this.ui?.toast('Cargo hit','+3 seconds',undefined,950);}});
@@ -214,7 +215,7 @@ export class ActivitySystem implements ActivitiesApi {
     if(g.mode==='drive'&&!l){
       if(this.intro>0){
         const prev=this.intro;this.intro-=dt;
-        if(prev===15)this.ui?.toast('Welcome to Caldera','WASD to drive   •   C for camera',undefined,3700);
+        if(prev===15)this.ui?.toast('Welcome to '+currentMap.short,'WASD to drive   •   C for camera',undefined,3700);
         if(prev>=10&&this.intro<10)this.ui?.toast('Build a chain','Drift or pass close to earn nitro',undefined,3200);
         if(prev>=5&&this.intro<5)this.ui?.toast('Find a race','Esc  /  Events',undefined,3000);
       }

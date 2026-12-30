@@ -1,5 +1,61 @@
 [
   {
+    "title": "Jaguar XJ220 1991",
+    "author": "Comrade1280",
+    "url": "https://sketchfab.com/3d-models/d99bb7b0fc0e4e3c9553246679dd067f",
+    "license": "CC-BY-4.0",
+    "used_for": "ashdown-vortex"
+  },
+  {
+    "title": "BMW M3 Coupe (E30) 1986",
+    "author": "Lexyc16",
+    "url": "https://sketchfab.com/3d-models/8fa21fe97a6042a2a09e0b09fd546b91",
+    "license": "CC-BY-4.0",
+    "used_for": "brandt-e3"
+  },
+  {
+    "title": "BMW E36 M3",
+    "author": "Martin Trafas",
+    "url": "https://sketchfab.com/3d-models/762b90efd3dc413cb61c3e3c8097b8ac",
+    "license": "CC-BY-4.0",
+    "used_for": "brandt-kontra"
+  },
+  {
+    "title": "Dodge Challenger 1970",
+    "author": "Artem P",
+    "url": "https://sketchfab.com/3d-models/915d29c2e6af4ef8a48a93337835f3c8",
+    "license": "CC-BY-4.0",
+    "used_for": "bullhorn-marauder"
+  },
+  {
+    "title": "Chevrolet Corvette (C7)",
+    "author": "Martin Trafas",
+    "url": "https://sketchfab.com/3d-models/2b509d1bce104224b147c81757f6f43a",
+    "license": "CC-BY-4.0",
+    "used_for": "dominion-manta"
+  },
+  {
+    "title": "Toyota AE86 Black Limited Kouki",
+    "author": "Martin Trafas",
+    "url": "https://sketchfab.com/3d-models/80854ba302034431b517f523db328129",
+    "license": "CC-BY-4.0",
+    "used_for": "hoshino-hachi"
+  },
+  {
+    "title": "Toyota Supra mk4",
+    "author": "LePoint_BAT",
+    "url": "https://sketchfab.com/3d-models/ca13250844cc43e387032f8b8a5c97ed",
+    "license": "CC-BY-4.0",
+    "used_for": "hoshino-regent"
+  },
+  {
+    "title": "[FREE] Datsun 280Z",
+    "author": "Martin Trafas",
+    "url": "https://sketchfab.com/3d-models/0789ab2ece9442de94b3c41595e0ecbd",
+    "license": "CC-BY-4.0",
+    "used_for": "kaido-280"
+  },
+  {
     "title": "Nissan Skyline R34 GT-R",
     "author": "Lexyc16",
     "url": "https://sketchfab.com/3d-models/ff8fb2251dfa4bb9979e7022c5a6666c",
@@ -21,10 +77,52 @@
     "used_for": "nyx-goblin"
   },
   {
+    "title": "Mitsubishi Lancer Evolution IX",
+    "author": "Benit Kibabu",
+    "url": "https://sketchfab.com/3d-models/ee88ad9414884bdabaf0658943ac339b",
+    "license": "CC-BY-4.0",
+    "used_for": "raiden-nine"
+  },
+  {
+    "title": "FREE 1975 Porsche 911 (930) Turbo",
+    "author": "Karol Miklas",
+    "url": "https://sketchfab.com/3d-models/8568d9d14a994b9cae59499f0dbed21e",
+    "license": "CC-BY-4.0",
+    "used_for": "reinhardt-witwe"
+  },
+  {
+    "title": "Mazda Miata MX-5 NA",
+    "author": "Lexyc16",
+    "url": "https://sketchfab.com/3d-models/d51fcd44b74f4daf8012c41e0400c041",
+    "license": "CC-BY-4.0",
+    "used_for": "senko-mika"
+  },
+  {
     "title": "Mazda RX-7",
     "author": "wallon",
     "url": "https://sketchfab.com/3d-models/45cb02e634ed477a9a04bb19813443f2",
     "license": "CC-BY-4.0",
     "used_for": "senko-rs7"
+  },
+  {
+    "title": "Honda NSX 1990",
+    "author": "Lexyc16",
+    "url": "https://sketchfab.com/3d-models/1cc15628a00a4739a6b6c01128927c8d",
+    "license": "CC-BY-4.0",
+    "used_for": "takeda-aurora"
+  },
+  {
+    "title": "2021 Lamborghini Countach LPI 800-4",
+    "author": "Lexyc16",
+    "url": "https://sketchfab.com/3d-models/d76b94884432422b966d1a7f8815afb5",
+    "license": "CC-BY-4.0",
+    "used_for": "tempesta-contra"
+  },
+  {
+    "title": "Lamborghini Gallardo 2010",
+    "author": "Artem P",
+    "url": "https://sketchfab.com/3d-models/ff0eb2242d0e42eb8b7034b4db639e56",
+    "license": "CC-BY-4.0",
+    "used_for": "tempesta-galvano"
   }
 ]

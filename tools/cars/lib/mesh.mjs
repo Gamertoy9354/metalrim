@@ -55,11 +55,13 @@ export function meshFromSoup(s, keep, slotOf, panelOf, extra = {}, tol = 2e-4) {
  * Makes the winding consistent inside every island, then turns each island so that its front faces the open side
  * (rays from both sides vote: the side from which light escapes more easily is the outside). forceFlip(f) inverts the vote per face.
  */
-export function orient(m, bvh, report, forceFlip = null) {
+export function orient(m, bvh, report, forceFlip = null, trust = false) {
+  // trust: where two sheets meet edge to edge with opposite winding and both agree with the author's normals, they are two skins, not one with a mistake
+  const own = trust ? (() => { const { G } = m.faceGeo(); return (f) => m.N[f * 9] * G[f * 3] + m.N[f * 9 + 1] * G[f * 3 + 1] + m.N[f * 9 + 2] * G[f * 3 + 2] > 0; })() : () => false;
   const twin = m.twins(), t = m.tri, seen = new Uint8Array(m.n), stack = []; let turned = 0, flippedIslands = 0, flippedFaces = 0; const islands = [];
   for (let s = 0; s < m.n; s++) {
     if (seen[s]) continue; seen[s] = 1; stack.push(s); const l = [];
-    while (stack.length) { const f = stack.pop(); l.push(f); for (let k = 0; k < 3; k++) { const h = f * 3 + k, o = twin[h]; if (o < 0) continue; const q = o / 3 | 0; if (seen[q]) continue; seen[q] = 1; const a = t[h], b = t[f * 3 + (k + 1) % 3]; let qa = -1; for (let j = 0; j < 3; j++) if (t[q * 3 + j] === a && t[q * 3 + (j + 1) % 3] === b) qa = j; if (qa >= 0) { turnFace(m, q, twin); turned++; } stack.push(q); } }
+    while (stack.length) { const f = stack.pop(); l.push(f); for (let k = 0; k < 3; k++) { const h = f * 3 + k, o = twin[h]; if (o < 0) continue; const q = o / 3 | 0; if (seen[q]) continue; const a = t[h], b = t[f * 3 + (k + 1) % 3]; let qa = -1; for (let j = 0; j < 3; j++) if (t[q * 3 + j] === a && t[q * 3 + (j + 1) % 3] === b) qa = j; if (qa >= 0 && own(f) && own(q)) continue; seen[q] = 1; if (qa >= 0) { turnFace(m, q, twin); turned++; } stack.push(q); } }
     islands.push(l);
   }
   const { G, A } = m.faceGeo(), c = [0, 0, 0], dirs = hemisphere(10);

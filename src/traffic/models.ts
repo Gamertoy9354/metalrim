@@ -1,5 +1,5 @@
 // The ordinary cars of Rim City, generated: side profile + cross-section -> body, greenhouse, wheels, lamps. Two levels of detail.
-import type { BufferGeometry } from 'three';
+import { BufferAttribute, BufferGeometry } from 'three';
 import { Shell, SLOT } from '../vehicles/visual/geometry.ts';
 
 type Kind = 'civil' | 'bus' | 'truck' | 'police';
@@ -39,4 +39,25 @@ let list: TrafficModel[] | null = null;
 export function trafficModels(): TrafficModel[] {
   if (list) return list; list = D.map((d) => { const f = d.st[d.st.length - 1]!, r = d.st[0]!, zr = d.id === 'truck' ? -3.5 : r[0], w = d.id === 'truck' ? 1.2 : Math.max(...d.st.map((q) => q[3])); return { id: d.id, kind: d.kind ?? 'civil', half: [w, d.hy, (f[0] - zr) / 2] as [number, number, number], mass: d.mass, wheel: [d.zf, d.zr, d.r] as [number, number, number], colors: d.colors, weight: d.weight, fast: d.fast ?? 1, engine: d.engine, head: [f[3] * 0.84, d.lamp[0], f[0]] as [number, number, number], tail: [(d.id === 'truck' ? 1.05 : r[3]) * 0.86, d.lamp[1], zr] as [number, number, number], lods: [build(d, 0), build(d, 1)], sign: d.id === 'taxi' }; }); return list;
 }
+/** Swaps the generated cars for the baked real ones (tools/cars/traffic.mjs) and adds the kinds that have no generated twin. Without the file everything stays as it is. */
+export async function loadTraffic(url = 'assets/cars/traffic.bin'): Promise<void> {
+  try {
+    const r = await fetch(url); if (!r.ok) return; let raw: ArrayBuffer = await r.arrayBuffer(); const m = new Uint8Array(raw, 0, 2);
+    if (m[0] === 0x1f && m[1] === 0x8b) raw = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    const n = new DataView(raw).getUint32(0, true), cars = JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 4, n))) as Baked[], base = 4 + n, all = trafficModels();
+    for (const q of all) if (q.id === 'wagon' || q.id === 'coupe') q.weight = 0;       // boxy stand-ins next to the real ones
+    for (const c of cars) {
+      const use = BAKED[c.id]; if (!use) continue;
+      const lods = c.lods.map((l) => { const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(raw, base + l.pos, l.v * 3), 3)); g.setAttribute('nrm', new BufferAttribute(new Int8Array(raw, base + l.nrm, l.v * 4), 4, true)); g.setAttribute('dat', new BufferAttribute(new Uint8Array(raw, base + l.dat, l.v * 4), 4)); g.setIndex(new BufferAttribute(new Uint16Array(raw, base + l.idx, l.i), 1)); g.computeBoundingSphere(); return g; });
+      const shape = { half: c.half, wheel: c.wheel, head: c.head, tail: c.tail, lods }, old = all.find((q) => q.id === c.id);
+      if (old) Object.assign(old, use, shape); else all.push({ ...all.find((q) => q.id === (use.like ?? 'sedan'))!, ...use, ...shape, id: c.id });
+    }
+  } catch (e) { console.warn('traffic models', e); }
+}
+interface Baked { id: string; half: [number, number, number]; wheel: [number, number, number]; head: [number, number, number]; tail: [number, number, number]; lods: { v: number; i: number; pos: number; nrm: number; dat: number; idx: number }[] }
+/** What a baked car is in the traffic. `like` = the generated car it takes engine, colours and mass from. */
+const BAKED: Record<string, Partial<TrafficModel> & { like?: string }> = {
+  sedan: { weight: 3.5 }, hatch: { weight: 4 }, suv: { weight: 4 }, taxi: { weight: 2.5 },
+  saloon: { like: 'sedan', weight: 4 }, compact: { like: 'hatch', weight: 4 }, bug: { like: 'hatch', weight: 2, mass: 850, fast: 0.95, colors: ['#e9e0c8', '#7fb0c4', '#c8432b', '#2f5c46', '#f0c33c', '#e9e9e6', '#1f3f7a'] },
+};
 export const centreZ = (m: TrafficModel): number => (m.head[2] + m.tail[2]) / 2;

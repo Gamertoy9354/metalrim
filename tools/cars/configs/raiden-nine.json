@@ -1,0 +1,599 @@
+{
+ "id": "raiden-nine",
+ "source": "ee88ad94",
+ "frame": {
+  "up": "+y",
+  "forward": "+z",
+  "wheelbase": 2.63
+ },
+ "wheels": {},
+ "rules": [
+  {
+   "mat": "Body_Paint",
+   "slot": "paint",
+   "note": "seen on hood, doors, roof"
+  },
+  {
+   "mat": "Glass_Material",
+   "slot": "glass",
+   "note": "glass by name"
+  },
+  {
+   "mat": "Black_Paint",
+   "slot": "trim",
+   "note": "dark"
+  },
+  {
+   "mat": "Grill_Material",
+   "slot": "trim",
+   "note": "material name"
+  },
+  {
+   "mat": "Silver_Paint",
+   "slot": "chrome",
+   "note": "bright metal"
+  },
+  {
+   "mat": "Mirror_Material",
+   "slot": "chrome",
+   "note": "material name"
+  },
+  {
+   "mat": "Red_Paint",
+   "slot": "lampTail",
+   "note": "bright metal"
+  },
+  {
+   "mat": "Interior3_Material",
+   "slot": "interior",
+   "note": "material name"
+  },
+  {
+   "mat": "Lights_Material",
+   "slot": "lampHead",
+   "note": "bright, behind a lamp glass"
+  },
+  {
+   "mat": "Dashboard_Paint",
+   "slot": "interior",
+   "note": "material name"
+  },
+  {
+   "mat": "Seats_Material",
+   "slot": "interior",
+   "note": "material name"
+  },
+  {
+   "mat": "SteeringWheel_Material",
+   "slot": "interior",
+   "note": "material name"
+  },
+  {
+   "mat": "Interior_Part_Material",
+   "slot": "interior",
+   "note": "material name"
+  },
+  {
+   "mat": "Gearbox_Material",
+   "slot": "interior",
+   "note": "inside the cabin"
+  },
+  {
+   "mat": "Interior2_Material",
+   "slot": "interior",
+   "note": "material name"
+  },
+  {
+   "comp": [
+    "p8.0",
+    "p70.0"
+   ],
+   "slot": "under",
+   "note": "hidden"
+  },
+  {
+   "comp": [
+    "p10.0",
+    "p18.0",
+    "p11.0",
+    "p19.0",
+    "p12.0",
+    "p20.0",
+    "p13.0",
+    "p21.0"
+   ],
+   "slot": "lampRev",
+   "note": "bright, behind a lamp glass"
+  },
+  {
+   "comp": [
+    "p26.0",
+    "p38.0",
+    "p29.0",
+    "p41.0",
+    "p31.0",
+    "p43.0"
+   ],
+   "slot": "lampHead",
+   "note": "bright, behind a lamp glass"
+  },
+  {
+   "comp": [
+    "p106.0",
+    "p106.1",
+    "p106.2",
+    "p106.3"
+   ],
+   "slot": "lens",
+   "note": "glass, front end"
+  },
+  {
+   "comp": [
+    "p108.0",
+    "p108.1",
+    "p109.0",
+    "p115.0",
+    "p115.1"
+   ],
+   "slot": "interior",
+   "note": "material name"
+  },
+  {
+   "mat": "Black_Paint",
+   "near": {
+    "mat": "Body_Paint",
+    "dist": 0.006
+   },
+   "drop": true,
+   "note": "second skin under the paint"
+  },
+  {
+   "comp": [
+    "p56.0",
+    "p104.0",
+    "p57.0",
+    "p105.0",
+    "p98.1",
+    "p99.1",
+    "p98.2",
+    "p99.2"
+   ],
+   "panel": "mirror*"
+  },
+  {
+   "comp": [
+    "p66.0"
+   ],
+   "panel": "wing",
+   "note": "rear wing, check it"
+  },
+  {
+   "comp": [
+    "p67.0",
+    "p67.1",
+    "p67.2",
+    "p72.0",
+    "p72.2"
+   ],
+   "drop": true,
+   "note": "maker emblem or lettering"
+  }
+ ],
+ "panels": [
+  {
+   "panel": "door*",
+   "side": [
+    [
+     0.84,
+     0.428
+    ],
+    [
+     0.86,
+     0.776
+    ],
+    [
+     0.824,
+     0.892
+    ],
+    [
+     0.78,
+     0.928
+    ],
+    [
+     0.78,
+     0.944
+    ],
+    [
+     0.77,
+     0.991
+    ],
+    [
+     0.816,
+     1.185
+    ],
+    [
+     0.481,
+     1.377
+    ],
+    [
+     0.314,
+     1.437
+    ],
+    [
+     0.147,
+     1.405
+    ],
+    [
+     -0.188,
+     1.445
+    ],
+    [
+     -0.248,
+     0.991
+    ],
+    [
+     -0.248,
+     0.944
+    ],
+    [
+     -0.232,
+     0.836
+    ],
+    [
+     -0.228,
+     0.648
+    ],
+    [
+     -0.248,
+     0.428
+    ],
+    [
+     -0.188,
+     0.336
+    ],
+    [
+     0.81,
+     0.336
+    ]
+   ],
+   "margin": 0.045,
+   "not": [
+    "trim",
+    "under",
+    "interior"
+   ]
+  },
+  {
+   "panel": "fender*",
+   "side": [
+    [
+     0.84,
+     0.34
+    ],
+    [
+     0.84,
+     0.428
+    ],
+    [
+     0.86,
+     0.776
+    ],
+    [
+     0.824,
+     0.892
+    ],
+    [
+     0.78,
+     0.928
+    ],
+    [
+     0.78,
+     0.944
+    ],
+    [
+     0.78,
+     1.051
+    ],
+    [
+     1.025,
+     1.081
+    ],
+    [
+     2.07,
+     0.963
+    ],
+    [
+     2.072,
+     0.584
+    ],
+    [
+     1.84,
+     0.584
+    ],
+    [
+     1.768,
+     0.728
+    ],
+    [
+     1.632,
+     0.736
+    ],
+    [
+     1.315,
+     0.686
+    ],
+    [
+     0.919,
+     0.34
+    ]
+   ],
+   "top": [
+    [
+     0.758,
+     0.73
+    ],
+    [
+     0.758,
+     1.1
+    ],
+    [
+     0.75,
+     1.512
+    ],
+    [
+     0.722,
+     1.768
+    ],
+    [
+     0.722,
+     2.23
+    ],
+    [
+     1.243,
+     2.23
+    ],
+    [
+     1.243,
+     0.72
+    ]
+   ],
+   "slots": [
+    "paint",
+    "paint2",
+    "carbon",
+    "trim",
+    "chrome",
+    "lampInd"
+   ]
+  },
+  {
+   "panel": "hood",
+   "top": [
+    [
+     0,
+     1.004
+    ],
+    [
+     0.422,
+     1.012
+    ],
+    [
+     0.754,
+     1.1
+    ],
+    [
+     0.746,
+     1.512
+    ],
+    [
+     0.718,
+     1.768
+    ],
+    [
+     0.464,
+     2.058
+    ],
+    [
+     0.337,
+     2.088
+    ],
+    [
+     0,
+     2.132
+    ]
+   ],
+   "box": {
+    "y": [
+     0.63,
+     null
+    ]
+   },
+   "margin": 0.045
+  },
+  {
+   "panel": "bumperF",
+   "side": [
+    [
+     1.355,
+     0.736
+    ],
+    [
+     1.632,
+     0.736
+    ],
+    [
+     1.768,
+     0.728
+    ],
+    [
+     1.84,
+     0.584
+    ],
+    [
+     2.072,
+     0.584
+    ],
+    [
+     2.13,
+     0.676
+    ],
+    [
+     2.53,
+     0.676
+    ],
+    [
+     2.53,
+     0
+    ],
+    [
+     1.355,
+     0
+    ]
+   ],
+   "margin": 0.05
+  },
+  {
+   "panel": "trunk",
+   "top": [
+    [
+     0,
+     0.328
+    ],
+    [
+     0.606,
+     0.288
+    ],
+    [
+     0.57,
+     0.02
+    ],
+    [
+     0.534,
+     -0.632
+    ],
+    [
+     0.53,
+     -0.916
+    ],
+    [
+     0.542,
+     -1.076
+    ],
+    [
+     0.686,
+     -1.584
+    ],
+    [
+     0.654,
+     -2.1
+    ],
+    [
+     0.654,
+     -2.42
+    ],
+    [
+     0,
+     -2.42
+    ]
+   ],
+   "box": {
+    "y": [
+     0.72,
+     null
+    ]
+   },
+   "margin": 0.05
+  },
+  {
+   "panel": "bumperR",
+   "side": [
+    [
+     -1.355,
+     0.688
+    ],
+    [
+     -1.608,
+     0.688
+    ],
+    [
+     -1.856,
+     0.704
+    ],
+    [
+     -1.872,
+     0.68
+    ],
+    [
+     -2.06,
+     0.68
+    ],
+    [
+     -2.12,
+     0.71
+    ],
+    [
+     -2.52,
+     0.71
+    ],
+    [
+     -2.52,
+     0
+    ],
+    [
+     -1.355,
+     0
+    ]
+   ],
+   "margin": 0.05
+  },
+  {
+   "panel": "skirt*",
+   "side": [
+    [
+     0.958,
+     0.336
+    ],
+    [
+     0.85,
+     0.336
+    ],
+    [
+     0.81,
+     0.332
+    ],
+    [
+     -0.188,
+     0.332
+    ],
+    [
+     -0.258,
+     0.344
+    ],
+    [
+     -0.983,
+     0.344
+    ],
+    [
+     -0.983,
+     0
+    ],
+    [
+     0.958,
+     0
+    ]
+   ],
+   "margin": 0.03
+  }
+ ],
+ "structure": {
+  "at": "mid",
+  "engine": "V12",
+  "seats": 2
+ },
+ "cabin": {
+  "drive": "L"
+ },
+ "plates": {
+  "style": "eu"
+ }
+}

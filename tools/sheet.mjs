@@ -1,0 +1,3 @@
+// Puts several pictures on one sheet: node tools/sheet.mjs out.jpg a.png b.png ...
+import sharp from 'sharp'; const [out, ...L] = process.argv.slice(2), c = []; for (let i = 0; i < L.length; i++) c.push({ input: await sharp(L[i]).resize(960, 540, { fit: 'cover' }).toBuffer(), left: (i % 2) * 960, top: (i >> 1) * 540 });
+await sharp({ create: { width: 1920, height: Math.ceil(L.length / 2) * 540, channels: 3, background: '#222' } }).composite(c).jpeg({ quality: 85 }).toFile(out);

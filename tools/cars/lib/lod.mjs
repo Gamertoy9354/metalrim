@@ -20,6 +20,13 @@ export function toVertices(m) {
   return { pos: new Float32Array(pos), nrm: new Float32Array(nrm), uv: new Float32Array(uv), group: new Uint16Array(group), prot: new Float32Array(prot), tag: new Uint8Array(tag), idx, ao: null, open: null };
 }
 
+/** Faces whose shading normals point away from their own front (folds, thin edges, sheets welded back to back) get the normal of the face, on vertices of their own. */
+export function faceForward(V) {
+  const extra = [], idx = V.idx.slice(), nv = V.group.length, P = V.pos, N = V.nrm;
+  for (let f = 0; f < idx.length; f += 3) { const [a, b, c] = [idx[f], idx[f + 1], idx[f + 2]].map((v) => v * 3), u = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]], v = [P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]], g = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...g); if (l < 1e-12) continue; let d = 0; for (const o of [a, b, c]) for (let q = 0; q < 3; q++) d += N[o + q] * g[q]; if (d >= 0.05 * l) continue; for (let k = 0; k < 3; k++) { extra.push([idx[f + k], g.map((x) => x / l)]); idx[f + k] = nv + extra.length - 1; } }
+  if (!extra.length) return { V, fixed: 0 }; const o = { ...V, idx }; for (const [k, w] of [['pos', 3], ['nrm', 3], ['uv', 2], ['group', 1], ['prot', 1], ['tag', 1], ['ao', 1], ['open', 1]]) { if (!V[k]) continue; const x = new V[k].constructor(V[k].length + extra.length * w); x.set(V[k]); extra.forEach(([v, n], i) => { for (let q = 0; q < w; q++) x[(nv + i) * w + q] = k === 'nrm' ? n[q] : V[k][v * w + q]; }); o[k] = x; } return { V: o, fixed: extra.length / 3 };
+}
+
 /** Same vertices with other group names (panels or slots merged); vertices that become identical are joined so their border can be reduced. */
 export function regroup(V, mapGroup, keepFace = null) {
   const map = new Map(), ng = [], src = [], to = new Uint32Array(V.group.length), out = []; const used = new Uint8Array(V.group.length); const idx = V.idx;

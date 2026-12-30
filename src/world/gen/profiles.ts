@@ -81,6 +81,22 @@ const D = {
   taxiway:      { cls: 'runway', name: 'Taxiway', f: 1, b: 1, w: 6, sh: 1.5, kerb: 0, surf: 'concrete', layer: 'concrete_slabs', mark: 'old', limit: 60, lamps: 'none', gap: 60 },
   pier:         { cls: 'pier', name: 'Pier planks', f: 1, b: 1, w: 3.4, sh: 0.5, walk: 2.8, kerb: 0.1, bar: 'fence', surf: 'wood', layer: 'planks', mark: 'none', limit: 20, lamps: 'park', gap: 20 },
   service:      { cls: 'street', name: 'Service road', f: 1, b: 1, w: 3.1, sh: 0.5, walk: 1.2, surf: 'asphaltWorn', layer: 'asphalt_worn', mark: 'none', limit: 40, lamps: 'town', gap: 46 },
+  // ---- the real city (appended: the order of this list is part of the map files)
+  cityStreet:   { cls: 'street', name: 'City street', f: 1, b: 1, w: 3.2, park: 2.2, sh: 0.25, walk: 3.3, layer: 'asphalt_patched', mark: 'city', limit: 40, lamps: 'city', gap: 34 },
+  cityHill:     { cls: 'street', name: 'Steep city street', f: 1, b: 1, w: 3.2, park: 2.2, sh: 0.2, walk: 3.0, surf: 'concrete', layer: 'concrete', mark: 'city', limit: 40, lamps: 'city', gap: 34 },
+  cityLane:     { cls: 'lane', name: 'Small lane', f: 1, b: 1, w: 2.7, sh: 0.3, walk: 1.5, kerb: 0.1, layer: 'asphalt_worn', surf: 'asphaltWorn', mark: 'none', limit: 25, lamps: 'town', gap: 38 },
+  cityAlley:    { cls: 'lane', name: 'One-way alley', f: 1, w: 3.6, sh: 0.5, walk: 1.5, kerb: 0.1, layer: 'asphalt_worn', surf: 'asphaltWorn', mark: 'none', limit: 25, lamps: 'town', gap: 38 },
+  cityOne1:     { cls: 'street', name: 'One-way street, one lane', f: 1, w: 3.8, park: 2.2, sh: 0.3, walk: 3.2, layer: 'asphalt_patched', mark: 'city', limit: 40, lamps: 'city', gap: 34 },
+  cityOne2:     { cls: 'street', name: 'One-way street, two lanes', f: 2, w: 3.3, park: 2.2, sh: 0.25, walk: 3.3, mark: 'city', limit: 50, lamps: 'city', gap: 32 },
+  cityOne3:     { cls: 'street', name: 'One-way street, three lanes', f: 3, w: 3.2, park: 2.1, sh: 0.25, walk: 3.5, mark: 'city', limit: 50, lamps: 'city', gap: 30 },
+  cityOne4:     { cls: 'street', name: 'One-way street, four lanes', f: 4, w: 3.2, park: 2.0, sh: 0.25, walk: 3.4, mark: 'city', limit: 60, lamps: 'city', gap: 30 },
+  cityAve:      { cls: 'avenue', name: 'City avenue', f: 2, b: 2, w: 3.1, med: 0.6, medKind: 'paint', sh: 0.25, park: 2.1, walk: 3.5, mark: 'city', limit: 60, lamps: 'city', gap: 32 },
+  cityGreen:    { cls: 'avenue', name: 'Avenue with trees in the middle', f: 2, b: 2, w: 3.2, med: 4.2, medKind: 'planted', sh: 0.3, park: 2.1, walk: 3.6, mark: 'city', limit: 60, lamps: 'city', gap: 32 },
+  cityBlvd:     { cls: 'avenue', name: 'Six-lane boulevard', f: 3, b: 3, w: 3.2, med: 4.2, medKind: 'planted', sh: 0.3, walk: 4.2, mark: 'city', limit: 60, lamps: 'city', gap: 30 },
+  cityMarket:   { cls: 'avenue', name: 'Market Street', f: 2, b: 2, w: 3.4, med: 1.6, medKind: 'curb', sh: 0.5, walk: 7.5, surf: 'asphalt', layer: 'asphalt_fine', mark: 'city', limit: 50, lamps: 'city', gap: 24 },
+  cityFront:    { cls: 'avenue', name: 'Waterfront boulevard with palms', f: 3, b: 3, w: 3.2, med: 8, medKind: 'planted', sh: 0.5, walkL: 5, walkR: 5, mark: 'city', limit: 60, lamps: 'city', gap: 28 },
+  cityTunnel:   { cls: 'avenue', name: 'City tunnel', f: 2, b: 2, w: 3.3, med: 0.8, medKind: 'barrier', sh: 0.5, bar: 'wall', layer: 'concrete', surf: 'concrete', mark: 'city', limit: 50, lamps: 'none', gap: 12 },
+  ggBridge:     { cls: 'highway', name: 'Golden Gate Bridge deck', f: 3, b: 3, w: 3.3, med: 0.8, medKind: 'barrier', sh: 0.6, bar: 'cable', layer: 'asphalt_fine', mark: 'highway', limit: 80, lamps: 'highway', gap: 46 },
 } satisfies Record<string, Def>;
 export type ProfileKey = keyof typeof D;
 

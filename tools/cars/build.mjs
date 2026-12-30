@@ -16,7 +16,7 @@ import { centreWheel, classifyWheel, farShade, farWells, farWheel, makeBrakes, w
 import { Probe, makeSidecar, measureArch, panelBounds, round3 } from './lib/sidecar.mjs';
 import { buildCabin, buildPlates, buildStructure, keepOffWheels, measureCabin } from './lib/structure.mjs';
 import { bakeAO } from './lib/ao.mjs';
-import { joinV, reduce, regroup, toNodes, toVertices, withIdx } from './lib/lod.mjs';
+import { joinV, reduce, faceForward, regroup, toNodes, toVertices, withIdx } from './lib/lod.mjs';
 import { fitNormals, refine, thin } from './lib/surface.mjs';
 import { buildAtlas } from './lib/atlas.mjs';
 import { writeCar } from './lib/glb.mjs';
@@ -42,7 +42,7 @@ let body = meshFromSoup(s, (f) => !drop(f) && member[s.faceComp[f]] < 0, (f) => 
 const wheelSrc = pickWheel(); step('rules');
 
 /* 3. surface repair ------------------------------------------------------------------------------------------------- */
-{ const occl = Mesh.merge([body, ...wheelSrc.all]); const flips = new Set(); for (let f = 0; f < s.facePart.length; f++) if (res.flip[f]) flips.add(s.faceComp[f]); orient(body, new BVH(occl.pts, occl.tri), rep, flips.size ? (f) => flips.has(body.comp[f]) : null); }
+{ const occl = Mesh.merge([body, ...wheelSrc.all]); const flips = new Set(); for (let f = 0; f < s.facePart.length; f++) if (res.flip[f]) flips.add(s.faceComp[f]); orient(body, new BVH(occl.pts, occl.tri), rep, flips.size ? (f) => flips.has(body.comp[f]) : null, !!cfg.surface?.trust); }
 buildNormals(body, cfg.crease ?? 38, rep); const sourceTris = body.n, TEX = slotId('tex'), work = cfg.workTris ?? 150000;
 if (body.n > work) { body = thin(body, (f) => body.slot[f] !== TEX, { error: 4e-5, target: work }); say(`  heavy source thinned: ${sourceTris} -> ${body.n} triangles`); } step('normals');
 
@@ -65,7 +65,7 @@ const full = Mesh.merge([body, ...extra]); step('surface');
 
 /* 7. LOD0, ambient occlusion --------------------------------------------------------------------------------------------- */
 const atlas = await buildAtlas(full, s, tex, cfg.atlas ?? {}); let W0 = toVertices(wheelSrc.mesh); { const t = wc.tris ?? 7500; if (W0.idx.length / 3 > t) W0 = withIdx(W0, reduce(W0, t, { normalWeight: 0.012 }).idx); }
-let V0 = toVertices(full); const bodyBudget = budget.lod0 - W0.idx.length / 3; if (V0.idx.length / 3 > bodyBudget) { const r = reduce(V0, bodyBudget, { lockPanels: true, normalWeight: cfg.normalWeight ?? 0.04 }); say(`  LOD0 reduced ${V0.idx.length / 3} -> ${r.idx.length / 3} triangles, error ${(r.error * 1000).toFixed(2)} mm`); V0 = withIdx(V0, r.idx); } step('lod0');
+let V0 = toVertices(full); const bodyBudget = budget.lod0 - W0.idx.length / 3; if (V0.idx.length / 3 > bodyBudget) { const r = reduce(V0, bodyBudget, { lockPanels: true, normalWeight: cfg.normalWeight ?? 0.04 }); say(`  LOD0 reduced ${V0.idx.length / 3} -> ${r.idx.length / 3} triangles, error ${(r.error * 1000).toFixed(2)} mm`); V0 = withIdx(V0, r.idx); } { const r = faceForward(V0), w = faceForward(W0); V0 = r.V; W0 = w.V; if (r.fixed + w.fixed) say(`  ${r.fixed + w.fixed} faces shaded with their own normal`); } step('lod0');
 const clear = new Set(['glass', 'lens'].map(slotId)), lids = new Set(['hood', 'trunk', 'bumperF', 'bumperR'].map((p) => PANELS.indexOf(p))), occluders = (skip) => { const list = []; for (let f = 0; f < V0.idx.length; f += 3) { const g = V0.group[V0.idx[f]]; if (!clear.has(g >> 5) && !(skip && skip(g))) list.push(V0.idx[f], V0.idx[f + 1], V0.idx[f + 2]); } const wv = W0.pos.length / 3, nv = V0.pos.length / 3, pos = new Float32Array((nv + wv * 4) * 3), idx = new Uint32Array(list.length + W0.idx.length * 4); pos.set(V0.pos); idx.set(list); let o = list.length; hubs.forEach((h, k) => { const g = k % 2 ? -1 : 1, r = k < 2 ? 1 : wheel.radiusR / wheel.radiusF, w = k < 2 ? 1 : wheel.widthR / wheel.widthF, b = nv + wv * k; for (let v = 0; v < wv; v++) { pos[(b + v) * 3] = W0.pos[v * 3] * g * w + h.c[0]; pos[(b + v) * 3 + 1] = W0.pos[v * 3 + 1] * r + h.c[1]; pos[(b + v) * 3 + 2] = W0.pos[v * 3 + 2] * r + h.c[2]; } for (const i of W0.idx) idx[o++] = b + i; }); return new BVH(pos, idx); };
 { const b = full.bounds(), rays = flag('fast') ? 24 : 96, r = bakeAO(V0, occluders(), { range: 1.5, ground: { half: [b.max[0], b.max[2]] }, rays }); V0.ao = r.ao; V0.open = r.open;
   // mechanics behind the lids are only ever seen with the lid gone: mix in a bake without lids, and lift both cabin and bay a little for the light that bounces around inside

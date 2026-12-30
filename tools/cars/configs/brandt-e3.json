@@ -1,0 +1,667 @@
+{
+ "id": "brandt-e3",
+ "source": "8fa21fe9",
+ "frame": {
+  "up": "+y",
+  "forward": "+z",
+  "wheelbase": 2.57
+ },
+ "wheels": {},
+ "rules": [
+  {
+   "mat": "Material.001",
+   "slot": "paint",
+   "note": "seen on hood, doors, roof"
+  },
+  {
+   "mat": "Material.005",
+   "slot": "glass",
+   "note": "transparent, greenhouse"
+  },
+  {
+   "mat": "Material.002",
+   "slot": "glass",
+   "note": "dark, smooth, greenhouse"
+  },
+  {
+   "mat": "Material.009",
+   "slot": "chrome",
+   "note": "bright metal"
+  },
+  {
+   "mat": "Material.003",
+   "slot": "interior",
+   "note": "inside the cabin"
+  },
+  {
+   "mat": "Material.029",
+   "slot": "trim",
+   "note": "no better idea"
+  },
+  {
+   "mat": "Material.014",
+   "slot": "lampTail",
+   "note": "transparent, red, rear"
+  },
+  {
+   "mat": "Material",
+   "slot": "lens",
+   "note": "transparent, front end"
+  },
+  {
+   "mat": "Material.015",
+   "slot": "lampInd",
+   "note": "transparent, amber"
+  },
+  {
+   "mat": "Material.022",
+   "slot": "lens",
+   "note": "transparent, front end"
+  },
+  {
+   "mat": "Material.016",
+   "slot": "lampHead",
+   "note": "bright metal"
+  },
+  {
+   "mat": "Material.011",
+   "slot": "lens",
+   "note": "transparent, rear"
+  },
+  {
+   "mat": "Material.026",
+   "slot": "chrome",
+   "note": "bright metal"
+  },
+  {
+   "mat": "Material.007",
+   "slot": "chrome",
+   "note": "bright metal"
+  },
+  {
+   "mat": "Material.012",
+   "slot": "lampHead",
+   "note": "bright, behind a lamp glass"
+  },
+  {
+   "mat": "Material.019",
+   "slot": "trim",
+   "note": "no better idea"
+  },
+  {
+   "mat": "Material.021",
+   "slot": "lampRev",
+   "note": "bright, behind a lamp glass"
+  },
+  {
+   "mat": "Material.020",
+   "slot": "lampTail",
+   "note": "red, rear end"
+  },
+  {
+   "mat": "Material.008",
+   "slot": "interior",
+   "note": "inside the cabin"
+  },
+  {
+   "mat": "Material.017",
+   "slot": "lampRev",
+   "note": "bright, behind a lamp glass"
+  },
+  {
+   "mat": "Material.013",
+   "slot": "lampHead",
+   "note": "bright, behind a lamp glass"
+  },
+  {
+   "mat": "Material.025",
+   "slot": "lampRev",
+   "note": "glows"
+  },
+  {
+   "comp": [
+    "p2.0",
+    "p2.1",
+    "p2.2",
+    "p11.0",
+    "p11.1",
+    "p11.2",
+    "p11.3",
+    "p11.4",
+    "p11.14",
+    "p11.5",
+    "p11.13",
+    "p11.6",
+    "p11.12",
+    "p11.7",
+    "p11.11",
+    "p11.8",
+    "p11.10",
+    "p11.9",
+    "p11.15",
+    "p11.17",
+    "p11.50",
+    "p11.19",
+    "p11.48",
+    "p11.21",
+    "p11.46",
+    "p11.23",
+    "p11.44",
+    "p11.24",
+    "p11.43",
+    "p11.25",
+    "p11.42",
+    "p11.26",
+    "p11.41",
+    "p11.27",
+    "p11.40",
+    "p11.28",
+    "p11.39",
+    "p11.29",
+    "p11.38",
+    "p11.30",
+    "p11.37",
+    "p11.31",
+    "p11.36",
+    "p11.32",
+    "p11.35",
+    "p11.33",
+    "p11.34",
+    "p11.47",
+    "p11.20",
+    "p11.52",
+    "p11.53",
+    "p15.0",
+    "p21.0",
+    "p21.1",
+    "p33.2",
+    "p33.4",
+    "p47.0",
+    "p49.0",
+    "p49.1",
+    "p49.2",
+    "p49.3"
+   ],
+   "slot": "trim",
+   "note": "dark"
+  },
+  {
+   "comp": [
+    "p17.0",
+    "p17.1"
+   ],
+   "slot": "metal",
+   "note": "hidden"
+  },
+  {
+   "comp": [
+    "p17.2",
+    "p17.5",
+    "p17.3",
+    "p17.4"
+   ],
+   "slot": "lampRev",
+   "note": "bright, behind a lamp glass"
+  },
+  {
+   "comp": [
+    "p22.1",
+    "p22.0",
+    "p41.0",
+    "p48.0",
+    "p48.2",
+    "p69.0"
+   ],
+   "slot": "chrome",
+   "note": "bright metal"
+  },
+  {
+   "comp": [
+    "p33.3",
+    "p33.5"
+   ],
+   "slot": "under",
+   "note": "large, dark, mostly covered"
+  },
+  {
+   "comp": [
+    "p34.0"
+   ],
+   "slot": "interior",
+   "note": "inside the cabin"
+  },
+  {
+   "comp": [
+    "p65.0",
+    "p65.1"
+   ],
+   "slot": "lampHead",
+   "note": "bright, behind a lamp glass"
+  },
+  {
+   "mat": "Material.002",
+   "near": {
+    "mat": "Material.001",
+    "dist": 0.006
+   },
+   "drop": true,
+   "note": "second skin under the paint"
+  },
+  {
+   "comp": [
+    "p41.0",
+    "p48.1",
+    "p48.2"
+   ],
+   "drop": true,
+   "note": "maker emblem or lettering"
+  }
+ ],
+ "panels": [
+  {
+   "panel": "door*",
+   "side": [
+    [
+     0.691,
+     0.356
+    ],
+    [
+     0.699,
+     0.712
+    ],
+    [
+     0.679,
+     0.808
+    ],
+    [
+     0.669,
+     0.856
+    ],
+    [
+     0.659,
+     1.069
+    ],
+    [
+     0.282,
+     1.309
+    ],
+    [
+     -0.473,
+     1.333
+    ],
+    [
+     -0.521,
+     0.856
+    ],
+    [
+     -0.521,
+     0.808
+    ],
+    [
+     -0.517,
+     0.612
+    ],
+    [
+     -0.477,
+     0.356
+    ],
+    [
+     -0.417,
+     0.28
+    ],
+    [
+     0.661,
+     0.28
+    ]
+   ],
+   "margin": 0.045,
+   "not": [
+    "trim",
+    "under",
+    "interior"
+   ]
+  },
+  {
+   "panel": "fender*",
+   "side": [
+    [
+     0.691,
+     0.28
+    ],
+    [
+     0.691,
+     0.356
+    ],
+    [
+     0.699,
+     0.712
+    ],
+    [
+     0.679,
+     0.808
+    ],
+    [
+     0.679,
+     0.916
+    ],
+    [
+     0.729,
+     0.946
+    ],
+    [
+     1.888,
+     0.775
+    ],
+    [
+     1.891,
+     0.492
+    ],
+    [
+     1.551,
+     0.496
+    ],
+    [
+     1.285,
+     0.446
+    ],
+    [
+     0.953,
+     0.28
+    ]
+   ],
+   "top": [
+    [
+     0.714,
+     0.629
+    ],
+    [
+     0.714,
+     -1.957
+    ],
+    [
+     0.726,
+     -0.573
+    ],
+    [
+     0.542,
+     -0.477
+    ],
+    [
+     0.55,
+     0.139
+    ],
+    [
+     0.622,
+     0.395
+    ],
+    [
+     0.71,
+     0.635
+    ],
+    [
+     0.682,
+     0.719
+    ],
+    [
+     0.686,
+     1.607
+    ],
+    [
+     0.686,
+     2.048
+    ],
+    [
+     1.19,
+     2.048
+    ],
+    [
+     1.19,
+     0.571
+    ]
+   ],
+   "slots": [
+    "paint",
+    "paint2",
+    "carbon",
+    "trim",
+    "chrome",
+    "lampInd"
+   ]
+  },
+  {
+   "panel": "hood",
+   "top": [
+    [
+     0,
+     -2.037
+    ],
+    [
+     0.395,
+     -2.037
+    ],
+    [
+     0.71,
+     -1.957
+    ],
+    [
+     0.722,
+     -0.573
+    ],
+    [
+     0.538,
+     -0.477
+    ],
+    [
+     0.546,
+     0.139
+    ],
+    [
+     0.618,
+     0.395
+    ],
+    [
+     0.706,
+     0.635
+    ],
+    [
+     0.678,
+     0.719
+    ],
+    [
+     0.682,
+     1.607
+    ],
+    [
+     0.434,
+     1.909
+    ],
+    [
+     0.316,
+     1.939
+    ],
+    [
+     0,
+     1.963
+    ]
+   ],
+   "box": {
+    "y": [
+     0.63,
+     null
+    ]
+   },
+   "margin": 0.045
+  },
+  {
+   "panel": "bumperF",
+   "side": [
+    [
+     1.325,
+     0.496
+    ],
+    [
+     1.551,
+     0.496
+    ],
+    [
+     1.891,
+     0.492
+    ],
+    [
+     1.948,
+     0.632
+    ],
+    [
+     2.348,
+     0.632
+    ],
+    [
+     2.348,
+     0
+    ],
+    [
+     1.325,
+     0
+    ]
+   ],
+   "margin": 0.05
+  },
+  {
+   "panel": "trunk",
+   "top": [
+    [
+     0,
+     -2.201
+    ],
+    [
+     0.569,
+     -2.201
+    ],
+    [
+     0.553,
+     -2.159
+    ],
+    [
+     0.553,
+     -2.459
+    ],
+    [
+     0,
+     -2.459
+    ]
+   ],
+   "box": {
+    "y": [
+     0.496,
+     null
+    ]
+   },
+   "margin": 0.08
+  },
+  {
+   "panel": "bumperR",
+   "side": [
+    [
+     -1.325,
+     0.52
+    ],
+    [
+     -1.541,
+     0.52
+    ],
+    [
+     -2.097,
+     0.52
+    ],
+    [
+     -2.159,
+     0.52
+    ],
+    [
+     -2.559,
+     0.52
+    ],
+    [
+     -2.559,
+     0
+    ],
+    [
+     -1.325,
+     0
+    ]
+   ],
+   "margin": 0.05
+  },
+  {
+   "panel": "skirt*",
+   "side": [
+    [
+     0.986,
+     0.276
+    ],
+    [
+     0.701,
+     0.276
+    ],
+    [
+     0.661,
+     0.276
+    ],
+    [
+     -0.417,
+     0.276
+    ],
+    [
+     -0.487,
+     0.28
+    ],
+    [
+     -0.994,
+     0.28
+    ],
+    [
+     -0.994,
+     0
+    ],
+    [
+     0.986,
+     0
+    ]
+   ],
+   "margin": 0.03
+  },
+  {
+   "panel": "roof",
+   "top": [
+    [
+     0,
+     0.235
+    ],
+    [
+     0.538,
+     0.185
+    ],
+    [
+     0.538,
+     -1.236
+    ],
+    [
+     0,
+     -1.286
+    ]
+   ],
+   "margin": 0.04
+  }
+ ],
+ "structure": {
+  "at": "front",
+  "engine": "I6",
+  "seats": 4
+ },
+ "cabin": {
+  "drive": "L"
+ },
+ "plates": {
+  "style": "eu"
+ }
+}

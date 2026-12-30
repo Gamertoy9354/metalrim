@@ -6,7 +6,12 @@ export const TN = 1025, CELL = 8, HALF = 4096;
 export interface MapNode { id: number; x: number; y: number; z: number; c: number; p: [number, number]; k: number[]; r?: number; i?: unknown }
 export interface MapPoi { id: string; kind: string; name: string; x: number; y: number; z: number; yaw: number }
 export interface MapDistrict { id: string; name: string; kind: string; x: number; z: number; poly: number[] }
+/** A mark of the city that gets its own model: x, z, ground height, turn, half sizes and height where the data has them. */
+export interface Landmark { type: string; x?: number; z?: number; y?: number; yaw?: number; w?: number; d?: number; h?: number; path?: number; towers?: number[][] }
+/** A race course baked into the map: pts = x, y, z, half width per point. */
+export interface MapEvent { id: string; title: string; kind: string; rivals: number; closed: boolean; len: number; gold: number; pts: number[] }
 export interface Island {
+  /** Set on maps of real cities. */ city?: string; marks: Landmark[]; events?: MapEvent[];
   buffer: ArrayBuffer; h: Int16Array; biome: Uint8Array; dmap: Uint8Array;
   names: string[]; nodes: MapNode[]; nodeOf: Map<number, MapNode>; aprons: number[][]; openings: number[][]; pois: MapPoi[]; districts: MapDistrict[]; tower: number[];
   /** Edges: columns. pts = x,y,z per sample, st = 0 ground / 1 elevated / 2 tunnel per sample, cum = metres from the start of the edge, tx/tz = smooth unit direction. */
@@ -24,7 +29,7 @@ export function parseIsland(buffer: ArrayBuffer): Island {
   const dv = new DataView(buffer), hl = dv.getUint32(4, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 8, hl))), h0 = (8 + hl + 7) & ~7;
   const T: Record<string, any> = { Int16Array, Uint8Array, Int32Array, Float32Array }, a: Record<string, any> = {}; for (const [k, v] of Object.entries(head.arrays as Record<string, [string, number, number]>)) a[k] = new T[v[0]](buffer, h0 + v[1], v[2]);
   const ne = a.eI.length / 7, col = (c: number): Int32Array => { const o = new Int32Array(ne); for (let i = 0; i < ne; i++) o[i] = a.eI[i * 7 + c]; return o; }, np = a.pts.length / 3;
-  const I: Island = { buffer, h: a.h, biome: a.biome, dmap: a.dmap, names: head.names, nodes: head.nodes, nodeOf: new Map(), aprons: head.aprons, openings: head.openings, pois: head.pois, districts: head.districts, tower: head.tower, ne, ea: col(0), eb: col(1), ep: col(2), en: col(3), es: col(4), ec: col(5), path: col(6), trimA: new Float32Array(ne), trimB: new Float32Array(ne), len: new Float32Array(ne), pts: a.pts, st: a.st, cum: new Float32Array(np), tx: new Float32Array(np), tz: new Float32Array(np), poly: a.poly, bld: a.bld, bldS: a.bldS, nb: a.bld.length / 8, tree: a.tree, nt: a.tree.length / 4, profiles: PROFILES as unknown as RoadProfile[] };
+  const I: Island = { city: head.city, marks: head.marks ?? [], events: head.events, buffer, h: a.h, biome: a.biome, dmap: a.dmap, names: head.names, nodes: head.nodes, nodeOf: new Map(), aprons: head.aprons, openings: head.openings, pois: head.pois, districts: head.districts, tower: head.tower, ne, ea: col(0), eb: col(1), ep: col(2), en: col(3), es: col(4), ec: col(5), path: col(6), trimA: new Float32Array(ne), trimB: new Float32Array(ne), len: new Float32Array(ne), pts: a.pts, st: a.st, cum: new Float32Array(np), tx: new Float32Array(np), tz: new Float32Array(np), poly: a.poly, bld: a.bld, bldS: a.bldS, nb: a.bld.length / 8, tree: a.tree, nt: a.tree.length / 4, profiles: PROFILES as unknown as RoadProfile[] };
   for (const n of I.nodes) I.nodeOf.set(n.id, n);
   const P = I.pts, first = new Map<number, number>(); for (let e = 0; e < ne; e++) if (!first.has(I.path[e])) first.set(I.path[e], e);
   for (let e = 0; e < ne; e++) {

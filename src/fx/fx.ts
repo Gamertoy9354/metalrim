@@ -18,7 +18,9 @@ const vapour=patch(new ShaderMaterial({
   varying vec4 paint;
   void main(){
     vec4 p=modelViewMatrix*vec4(position,1.);
+    // Depth of a point nearer by its own radius: a flat sprite would otherwise show a hard edge where it cuts the road or a body.
     gl_Position=projectionMatrix*p;
+    if(radius>.12){vec4 q=projectionMatrix*vec4(p.xyz*max(.3,1.-1.6*radius/length(p.xyz)),1.);gl_Position.z=q.z/q.w*gl_Position.w;}
     gl_PointSize=clamp(gScreen.y*projectionMatrix[1][1]*radius/max(.6,-p.z),1.5,210.);
     paint=vec4(tint.rgb,tint.a*smoothstep(.6,2.8,-p.z));
   }`,

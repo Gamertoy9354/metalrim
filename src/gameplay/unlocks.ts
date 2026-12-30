@@ -3,6 +3,7 @@
 import type { CarClass } from '../core/contracts/vehicle.ts';
 import type { DistrictKind } from '../core/contracts/world.ts';
 import { CAR_ITEMS, FINISHES, FLAMES, KIT_SERIES, PERF_LINES, RIM_SERIES, SWAPS, TYRES, UNDER } from './catalogue.ts';
+import { currentMap } from '../world/core/maps.ts';
 import { CLASSES, levelBonus, tierOfClass } from './economy.ts';
 
 export const MAX_LEVEL = 50;
@@ -19,7 +20,7 @@ export const levelProgress = (rep: number): number => { const l = levelForRep(re
 /* ------------------------------------------------ ranks ------------------------------------------------ */
 const RANKS: readonly [level: number, name: string][] = [
   [1, 'Learner'], [2, 'Night Shift'], [4, 'Street Regular'], [7, 'Lane Splitter'], [10, 'Slide Artist'], [13, 'Neon Runner'], [16, 'Foundry Made'], [19, 'Pass Keeper'], [22, 'Loop Closer'], [25, 'Harbor Boss'],
-  [28, 'Uncaught'], [31, 'Rim Runner'], [34, 'City Legend'], [37, 'Kurogane Blood'], [40, 'Black Metal'], [43, 'Island Owner'], [46, 'Myth'], [50, 'Metalrim'],
+  [28, 'Uncaught'], [31, 'Rim Runner'], [34, 'City Legend'], [37, 'Kurogane Blood'], [40, 'Black Metal'], [43, 'City Owner'], [46, 'Myth'], [50, 'Metalrim'],
 ];
 export interface Rank { name: string; step: number; steps: number; from: number }               // step 1..steps inside the rank
 export function rankOf(level: number): Rank {
@@ -32,7 +33,9 @@ export const RANK_NAMES: readonly string[] = RANKS.map((r) => r[1]);
 export const EVENT_TIER_LEVEL: readonly number[] = [1, 3, 7, 14, 21, 33];
 /** Level at which the events of a district appear on the map. Driving there is always allowed. */
 export const DISTRICT_LEVEL: Record<DistrictKind, number> = { industrial: 1, midtown: 1, park: 1, neon: 2, harbor: 3, core: 4, beach: 5, mountain: 6, suburb: 8, airfield: 9, forest: 11, town: 13, farmland: 13, circuit: 15, wild: 1 };
-const DISTRICT_NAME: Record<DistrictKind, string> = { industrial: 'Old Foundry', midtown: 'Midtown', park: 'Ashford Park', neon: 'Neon Ward', harbor: 'Harbor Nine', core: 'The Core', beach: 'Palm Strand', mountain: 'Kurogane Pass', suburb: 'Cedar Heights and Eastlake', airfield: 'Vulcan Field', forest: 'Northwood', town: 'Millbrook', farmland: 'Goldfields', circuit: 'Obsidian Ring', wild: 'The Rim' };
+const ISLAND_NAME: Record<DistrictKind, string> = { industrial: 'Old Foundry', midtown: 'Midtown', park: 'Ashford Park', neon: 'Neon Ward', harbor: 'Harbor Nine', core: 'The Core', beach: 'Palm Strand', mountain: 'Kurogane Pass', suburb: 'Cedar Heights and Eastlake', airfield: 'Vulcan Field', forest: 'Northwood', town: 'Millbrook', farmland: 'Goldfields', circuit: 'Obsidian Ring', wild: 'The Rim' };
+const CITY_NAME: Record<DistrictKind, string> = { ...ISLAND_NAME, industrial: 'South of Market', midtown: 'Mission and Nob Hill', park: 'Golden Gate Park', neon: 'Chinatown', harbor: 'Embarcadero and Dogpatch', core: 'Financial District', beach: "Fisherman's Wharf", mountain: 'Twin Peaks', suburb: 'Castro and Pacific Heights', forest: 'The Presidio', wild: 'San Francisco', airfield: '', town: '', farmland: '', circuit: '' }; // '' = not on this map
+const DISTRICT_NAME = currentMap.id === 'sf' ? CITY_NAME : ISLAND_NAME;
 export const eventLevel = (cls: string | undefined, district?: DistrictKind): number => Math.max(EVENT_TIER_LEVEL[tierOfClass(cls)], district ? DISTRICT_LEVEL[district] ?? 1 : 1);
 
 /* ------------------------------------------------ deals: small permanent advantages ------------------------------------------------ */
@@ -43,7 +46,7 @@ export const DEALS: readonly Deal[] = [
   { id: 'workshop', level: 44, name: 'Workshop of your own', what: 'Performance parts and engines cost 15 % less', parts: 0.85 },
   { id: 'dealer', level: 41, name: 'Friends at the dealership', what: 'Used cars sell for 75 % of their value', resale: 0.75 }, { id: 'axiom', level: 46, name: 'Sponsor: Axiom Energy', what: '5 % more cash from events', events: 0.05 },
   { id: 'cargo', level: 47, name: 'Sponsor: Iron Bay Shipping', what: '5 % more cash from events', events: 0.05 }, { id: 'plates', level: 48, name: 'Black plates', what: 'Fines cut in half, again', fine: 0.5 }, { id: 'keys', level: 49, name: 'Keys to the city', what: '5 % more cash from events', events: 0.05 },
-  { id: 'metalrim', level: 50, name: 'Metalrim', what: 'The island knows your name: 10 % more cash from events', events: 0.1 },
+  { id: 'metalrim', level: 50, name: 'Metalrim', what: 'The streets know your name: 10 % more cash from events', events: 0.1 },
 ];
 
 /* ------------------------------------------------ what a level opens ------------------------------------------------ */
@@ -55,7 +58,7 @@ const groups = (): Extra[] => [
   ...RIM_SERIES.map((s) => ({ kind: 'part' as const, id: 'rims:' + s.id, label: `${s.name} rims`, level: s.level })), ...KIT_SERIES.map((s) => ({ kind: 'part' as const, id: 'kits:' + s.id, label: s.id === 'wide' ? 'Wide-body kits' : `${s.name} body parts`, level: s.level })),
   ...Object.entries(TYRES).map(([id, t]) => ({ kind: 'part' as const, id: 'tyre:' + id, label: t.name, level: t.level })), ...Object.entries(UNDER).map(([id, u]) => ({ kind: 'part' as const, id: 'under:' + id, label: id === 'solid' ? u.name : `Under-glow: ${u.name.toLowerCase()}`, level: u.level })),
   { kind: 'part' as const, id: 'fx:flames', label: FLAMES.name, level: FLAMES.level }, ...DEALS.map((d) => ({ kind: 'part' as const, id: 'deal:' + d.id, label: d.name, level: d.level })),
-  ...EVENT_TIER_LEVEL.map((level, i) => ({ kind: 'event' as const, id: 'tier:' + CLASSES[i], label: `Class ${CLASSES[i]} events`, level })), ...(Object.keys(DISTRICT_LEVEL) as DistrictKind[]).filter((k) => k !== 'wild').map((k) => ({ kind: 'district' as const, id: k, label: DISTRICT_NAME[k], level: DISTRICT_LEVEL[k] })),
+  ...EVENT_TIER_LEVEL.map((level, i) => ({ kind: 'event' as const, id: 'tier:' + CLASSES[i], label: `Class ${CLASSES[i]} events`, level })), ...(Object.keys(DISTRICT_LEVEL) as DistrictKind[]).filter((k) => k !== 'wild' && DISTRICT_NAME[k]).map((k) => ({ kind: 'district' as const, id: k, label: DISTRICT_NAME[k], level: DISTRICT_LEVEL[k] })),
 ];
 const byLevel: Unlock[][] = Array.from({ length: MAX_LEVEL + 1 }, () => []);
 for (const g of groups()) if (g.level > 1) byLevel[g.level].push({ kind: g.kind, id: g.id, label: g.label });

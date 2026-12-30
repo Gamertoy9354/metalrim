@@ -3,9 +3,11 @@
 // Developer URL parameters (all optional):
 //   ?q=low|medium|high|ultra|realistic   graphics preset            ?hour=0..24  ?weather=clear|rain|...   environment
 //   ?pos=x,z,yawDeg            start position             ?car=<id>                             car to drive
+//   ?map=sf|caldera            which map to load
 //   ?skip                      straight into driving      ?auto                                 autopilot on
 //   ?off=traffic,people        leave systems out          ?dev                                  statistics overlay + window.__game
 import { GameCore } from './core/game.ts';
+import { currentMap } from './world/core/maps.ts';
 import { detectPreset, Quality } from './core/quality.ts';
 import type { GameSystem, PresetName } from './core/contracts/game.ts';
 import type { FlowApi } from './core/contracts/systems.ts';
@@ -14,8 +16,8 @@ import type { FlowApi } from './core/contracts/systems.ts';
 const SYSTEMS: readonly (readonly [string, string, string, number, string])[] = [
   ['render', './render/pipeline.ts', 'RenderPipeline', 3, 'Warming up the renderer'],
   ['environment', './render/environment.ts', 'Environment', 6, 'Painting the sky'],
-  ['physics', './physics/world.ts', 'PhysicsWorld', 3, 'Teaching the island gravity'],
-  ['world', './world/core/world.ts', 'World', 24, 'Raising Caldera Island'],
+  ['physics', './physics/world.ts', 'PhysicsWorld', 3, 'Switching on gravity'],
+  ['world', './world/core/world.ts', 'World', 24, currentMap.raising],
   ['vehicles', './vehicles/vehicles.ts', 'VehicleSystem', 6, 'Rolling out the cars'],
   ['traffic', './traffic/traffic.ts', 'TrafficSystem', 6, 'Letting the traffic in'],
   ['trains', './world/rail/trains.ts', 'TrainSystem', 1, 'Checking the timetable'],
