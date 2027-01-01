@@ -7,6 +7,13 @@
   "url": "https://sketchfab.com/3d-models/cb6e82e73386448fb3b4e2dd25255a5e"
  },
  {
+  "used_for": "t-bus",
+  "title": "Generic Town Bus",
+  "author": "own.guest",
+  "license": "CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/14fe03d792914d51b6c6250b393c44fd"
+ },
+ {
   "used_for": "t-civic",
   "title": "Honda Civic Type R -98 (Free Asset)",
   "author": "tiedtke",
@@ -19,6 +26,13 @@
   "author": "Lexyc16",
   "license": "CC-BY-4.0",
   "url": "https://sketchfab.com/3d-models/9482f251f9c34a6e91d7777db5934cfc"
+ },
+ {
+  "used_for": "t-pickup",
+  "title": "Generic 90s light pickup - Low poly model",
+  "author": "Daniel Zhabotinsky",
+  "license": "CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/6c48c94be8974dc7a5932f697c0ba68f"
  },
  {
   "used_for": "t-saloon",
@@ -40,5 +54,19 @@
   "author": "Daniel Zhabotinsky",
   "license": "CC-BY-4.0",
   "url": "https://sketchfab.com/3d-models/5c17c582ef9549798f694b660feea42a"
+ },
+ {
+  "used_for": "t-truck",
+  "title": "Light Box Truck - Low poly model",
+  "author": "Daniel Zhabotinsky",
+  "license": "CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/cbc508a5ad424d79b2f2c8a3de7e1cd3"
+ },
+ {
+  "used_for": "t-van",
+  "title": "Old Chevy van - Low poly model",
+  "author": "Daniel Zhabotinsky",
+  "license": "CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/09d718c9cf72401b8534d265a06a803f"
  }
 ]

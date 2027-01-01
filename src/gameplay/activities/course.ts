@@ -81,8 +81,10 @@ export class Course {
       const fall=(b.y-a.y)/Math.max(1,Math.hypot(a.x-b.x,a.z-b.z));
       // Reserve suspension travel over a crest and allow more distance to brake downhill.
       const vertical=Math.sqrt(4.6*3*this.step/Math.max(.001,rise-fall));
-      a.limit=Math.min(a.limit,70,vertical,Math.sqrt(6.8/Math.max(.001,bend)),Math.sqrt(this.nodes[j+1].limit**2+(11+15*Math.min(0,fall))*this.step));
+      a.limit=Math.min(a.limit,70,vertical,Math.sqrt(6.8*(1+1.5*Math.max(-.3,Math.min(0,fall)))/Math.max(.001,bend)),Math.sqrt(this.nodes[j+1].limit**2+(11+15*Math.min(0,fall))*this.step));
     }
+    // Leave a slow corner the way a driver does: the speed to aim for rises no faster than a strong car accelerates.
+    for(let j=1;j<this.nodes.length;j++)this.nodes[j].limit=Math.min(this.nodes[j].limit,Math.sqrt(this.nodes[j-1].limit**2+12*this.step));
     const first=this.nodes[12],unit=kind==='speedzone'?'kmh':kind==='drift'?'score':'time';
     const medals:ActivityInfo['medals']=unit==='time'?[gold*1.5,gold*1.22,gold]:[gold*0.45,gold*0.72,gold];
     this.info={id,name,kind,distance:this.length,laps:1,medals,unit,cls:metres>2000 || !metres?'A':'B',best:0,medal:0,minLevel:1,reward:0,
@@ -153,10 +155,11 @@ export class Racer {
     }
     this.along=course.nearest(s.pos,this.along);
     const a=course.at(this.along);
-    const v=Math.max(s.vLong,0),look=5+v*0.42,goal=course.at(this.along+look);
+    const v=Math.max(s.vLong,0),look=4.6+v*0.39,goal=course.at(this.along+look);
     const x=goal.x+goal.fz*this.lane-s.pos.x,z=goal.z-goal.fx*this.lane-s.pos.z;
     const off=x*s.left.x+z*s.left.z,dist=Math.max(2,Math.hypot(x,z));
-    const steering=Math.atan2(2*car.params.wheelbase*off,dist*dist);
+    // Cars understeer a little more the faster they go: turn the wheel further for the same bend.
+    const steering=Math.atan2(2*car.params.wheelbase*off,dist*dist)*(1+v*v*.00013);
     const lock=car.params.steer.lock;
     input.steer=Math.max(-1,Math.min(1,-steering/Math.min(lock*0.5,0.1+9/Math.max(9,v*v*0.12))));
     const rear=car.params.drive==='RWD';

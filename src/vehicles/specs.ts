@@ -92,7 +92,7 @@ function make(r: Row): CarSpec {
   const mu = MU[item.cls] + race, power = drive === 'FWD' ? 0.35 : 0.5;
   return { id, name: item.name, maker, year, cls: item.cls, price: item.price, blurb, tags: tags.split(' '), drive, layout, mass, weightF, cgHeight, wheelbase, trackF, trackR,
     tyre: { radiusF: radius, radiusR: radius, widthF: wF, widthR: wR, mu }, brakes: { torque: mass * 9.81 * mu * radius * 1.25, bias: 0.5 + weightF * 0.27 }, aero: { cdA: cdA * 0.92, clAF: clF * 2.2, clAR: clR * 2.2 },
-    steer: { lock: (lock * Math.PI) / 180, ratio: 1 }, susp: { freqF: hz, freqR: hz * 1.06, damp: 0.42 + race, arbF: 0.55, arbR: drive === 'FWD' ? 0.7 : 0.4, travel: tags.includes('suv') ? 0.17 : 0.1 },
+    steer: { lock: (lock * Math.PI) / 180, ratio: 1 }, susp: { freqF: hz * 0.79, freqR: hz * 0.84, damp: 0.4 + race, arbF: 0.36, arbR: drive === 'FWD' ? 0.5 : 0.2, travel: tags.includes('suv') ? 0.17 : 0.1 },
     diff: { kind: 'lsd', accel: power, decel: 0.3, centre: drive === 'AWD' ? (layout === 'FR' ? 0.32 : layout === 'MR' || layout === 'M4' ? 0.34 : 0.45) : undefined }, engine: ref.engine.type === 'EV' ? ev(ref.engine) : ref.engine, gearbox: ref.engine.type === 'EV' ? { ...ref.gearbox, final: ref.gearbox.final * 0.68 } : ref.gearbox, paint: PAINT[id] ?? '#b01020' };
 }
 /** Every car we have numbers for, with or without a finished model. */

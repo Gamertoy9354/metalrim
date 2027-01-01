@@ -12,7 +12,7 @@ const stations = [
 type Bus = NonNullable<SoundOptions['bus']>;
 type Layer = { gain: GainNode; pitch: AudioParam; pan: StereoPannerNode; source: AudioScheduledSourceNode };
 const clamp = (n:number) => Math.min(1,Math.max(0,n));
-const target = (p:AudioParam,v:number,t:number,k=0.045) => p.setTargetAtTime(v,t,k);
+const target = (p:AudioParam,v:number,t:number,k=0.045) => { if(Number.isFinite(v)) p.setTargetAtTime(v,t,k); };
 const url = (id:string) => new URL('assets/audio/'+id+'.mp3',document.baseURI).href;
 
 export class AudioSystem implements AudioApi {

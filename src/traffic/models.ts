@@ -57,7 +57,7 @@ export async function loadTraffic(url = 'assets/cars/traffic.bin'): Promise<void
 interface Baked { id: string; half: [number, number, number]; wheel: [number, number, number]; head: [number, number, number]; tail: [number, number, number]; lods: { v: number; i: number; pos: number; nrm: number; dat: number; idx: number }[] }
 /** What a baked car is in the traffic. `like` = the generated car it takes engine, colours and mass from. */
 const BAKED: Record<string, Partial<TrafficModel> & { like?: string }> = {
-  sedan: { weight: 3.5 }, hatch: { weight: 4 }, suv: { weight: 4 }, taxi: { weight: 2.5 },
+  van: { weight: 2.5 }, pickup: { weight: 2.5 }, truck: { weight: 1.5 }, bus: { weight: 1 }, sedan: { weight: 3.5 }, hatch: { weight: 4 }, suv: { weight: 4 }, taxi: { weight: 2.5 },
   saloon: { like: 'sedan', weight: 4 }, compact: { like: 'hatch', weight: 4 }, bug: { like: 'hatch', weight: 2, mass: 850, fast: 0.95, colors: ['#e9e0c8', '#7fb0c4', '#c8432b', '#2f5c46', '#f0c33c', '#e9e9e6', '#1f3f7a'] },
 };
 export const centreZ = (m: TrafficModel): number => (m.head[2] + m.tail[2]) / 2;

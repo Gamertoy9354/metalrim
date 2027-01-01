@@ -374,6 +374,7 @@ export class UiSystem implements UiApi {
         slider('Handling',settings.v.driving,dir=>settings.set('driving',modes[(modes.indexOf(settings.v.driving)+dir+3)%3]));
         const toggle=(label:string,key:'abs'|'brakeGuide'|'splits'|'vibration')=>slider(label,settings.v[key]?'On':'Off',()=>settings.set(key,!settings.v[key]));
         slider('Transmission',settings.v.autoGear?'Auto':'Manual',()=>settings.set('autoGear',!settings.v.autoGear));
+        slider('Steering speed',Math.round(settings.v.steerSens*100)+'%',dir=>settings.set('steerSens',Math.round(Math.max(.5,Math.min(1.5,settings.v.steerSens+dir*.1))*10)/10));
         toggle('ABS','abs');
         for(const [key,label] of [['tcs','Traction'],['esc','Stability'],['counterSteer','Countersteer']] as const){
           const n=Math.round(settings.v[key]*20);

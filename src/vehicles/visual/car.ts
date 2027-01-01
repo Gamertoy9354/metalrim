@@ -83,7 +83,7 @@ export class CarVisual implements CarVisualApi {
     const c = this.config, S = this.sidecar, st = c.stance; for (let i = 0; i < 4; i++) {
       const f = i < 2, L = (i & 1) === 0, w = S.wheels[i]!, ws = s?.wheels[i], off = f ? st.offsetF : st.offsetR, ride = f ? st.rideF : st.rideR, cam = (f ? st.camberF : st.camberR) + (ws?.camber ?? 0); const y = (ws ? this.rise(i, ws) : 0) + w[1]! + (s ? 0 : 0); void ride;
       _e.set(0, (ws?.steer ?? 0) + (L ? 0 : Math.PI), 0, 'YXZ'); _q.setFromEuler(_e); _m.makeRotationZ(L ? -cam : cam); const cq = new Quaternion().setFromRotationMatrix(_m); cq.multiply(_q); _p.set(w[0]! + (L ? off : -off), y, w[2]!); const k = this.wf.r[f ? 0 : 1]!; _s.set(this.wf.w[f ? 0 : 1]!, k, k); if (ws?.detached) _s.setScalar(0); _m.compose(_p, cq, _s); this.wheels.setMatrixAt(i, _m);
-      const a = (ws?.spin ?? 0) % (Math.PI * 2); const om = Math.abs(ws?.omega ?? 0); this.brakeHeat[i] = Math.min(1, Math.max(0, this.brakeHeat[i]! + ((ws?.brake ?? 0) * Math.min(1, om / 130) * 0.55 - this.brakeHeat[i]! * (0.16 + om * 0.0012)) * dt)); this.spin.setXYZW(i, L ? a : -a, this.brakeHeat[i]!, ws?.omega ?? 0, 0);
+      const a = (ws?.spin ?? 0) % (Math.PI * 2); this.brakeHeat[i] = ws?.brake ?? 0; this.spin.setXYZW(i, L ? a : -a, this.brakeHeat[i]!, ws?.omega ?? 0, 0);
     } this.wheels.instanceMatrix.needsUpdate = true; this.spin.needsUpdate = true;
   }
   /** set by the vehicle: suspension travel of a wheel in metres */

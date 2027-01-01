@@ -1,0 +1,554 @@
+{
+ "id": "t-van",
+ "source": "09d718c9",
+ "frame": {
+  "up": "+y",
+  "forward": "-x",
+  "wheelbase": 3.18
+ },
+ "wheels": {},
+ "rules": [
+  {
+   "mat": "Body",
+   "slot": "paint",
+   "note": "seen on hood, doors, roof"
+  },
+  {
+   "mat": "UCB_BOTTOM",
+   "slot": "trim",
+   "note": "bumpers, grille, mirrors, rails"
+  },
+  {
+   "mat": "UCB_GLASS_CLEAN",
+   "slot": "glass",
+   "note": "glass by name"
+  },
+  {
+   "mat": "SHVAN95_HEADLIGHTS",
+   "slot": "lampHead",
+   "note": "material name"
+  },
+  {
+   "mat": "Numberplates",
+   "drop": true,
+   "note": "number plate (ours are generated) by name"
+  },
+  {
+   "mat": "GENERIC_BADGES",
+   "drop": true,
+   "note": "badge by name"
+  },
+  {
+   "mat": "Material_31",
+   "slot": "interior",
+   "note": "material name"
+  },
+  {
+   "comp": [
+    "p38.0",
+    "p52.0"
+   ],
+   "slot": "metal",
+   "note": "hidden"
+  },
+  {
+   "comp": [
+    "p44.2",
+    "p44.3"
+   ],
+   "slot": "lampRev",
+   "note": "bright, behind a lamp glass"
+  },
+  {
+   "comp": [
+    "p45.0",
+    "p45.1",
+    "p47.0",
+    "p47.1"
+   ],
+   "slot": "lampTail",
+   "note": "lamp by name, rear"
+  },
+  {
+   "comp": [
+    "p46.0",
+    "p46.1"
+   ],
+   "slot": "lampInd",
+   "note": "lamp by name, rear"
+  },
+  {
+   "mat": "UCB_BOTTOM",
+   "box": {
+    "z": [
+     1.69,
+     null
+    ]
+   },
+   "per": "face",
+   "tex": {
+    "hue": [
+     0.045,
+     0.13
+    ],
+    "sat": [
+     0.6,
+     1
+    ],
+    "val": [
+     0.22,
+     1
+    ]
+   },
+   "slot": "lampInd",
+   "note": "amber in the texture"
+  },
+  {
+   "mat": "UCB_BOTTOM",
+   "box": {
+    "z": [
+     null,
+     -1.79
+    ]
+   },
+   "per": "face",
+   "tex": {
+    "hue": [
+     0.045,
+     0.13
+    ],
+    "sat": [
+     0.6,
+     1
+    ],
+    "val": [
+     0.22,
+     1
+    ]
+   },
+   "slot": "lampInd",
+   "note": "amber in the texture"
+  },
+  {
+   "mat": "SHVAN95_HEADLIGHTS",
+   "box": {
+    "z": [
+     null,
+     -1.79
+    ]
+   },
+   "per": "face",
+   "tex": {
+    "hue": [
+     0.955,
+     0.04
+    ],
+    "sat": [
+     0.6,
+     1
+    ],
+    "val": [
+     0.22,
+     1
+    ]
+   },
+   "slot": "lampTail",
+   "note": "red in the texture"
+  },
+  {
+   "mat": "SHVAN95_HEADLIGHTS",
+   "box": {
+    "z": [
+     null,
+     -1.79
+    ]
+   },
+   "per": "face",
+   "tex": {
+    "hue": [
+     0.045,
+     0.13
+    ],
+    "sat": [
+     0.6,
+     1
+    ],
+    "val": [
+     0.22,
+     1
+    ]
+   },
+   "slot": "lampInd",
+   "note": "amber in the texture"
+  },
+  {
+   "comp": [
+    "p21.8",
+    "p21.9",
+    "p21.20",
+    "p40.0",
+    "p40.1",
+    "p40.2",
+    "p58.0",
+    "p58.1",
+    "p58.2"
+   ],
+   "panel": "mirror*"
+  }
+ ],
+ "panels": [
+  {
+   "panel": "door*",
+   "side": [
+    [
+     0.517,
+     0.692
+    ],
+    [
+     0.517,
+     1.4
+    ],
+    [
+     0.507,
+     1.446
+    ],
+    [
+     -0.819,
+     1.446
+    ],
+    [
+     -0.819,
+     1.4
+    ],
+    [
+     -0.815,
+     0.692
+    ],
+    [
+     -0.755,
+     0.496
+    ],
+    [
+     0.487,
+     0.496
+    ]
+   ],
+   "margin": 0.045,
+   "not": [
+    "trim",
+    "under",
+    "interior"
+   ]
+  },
+  {
+   "panel": "fender*",
+   "side": [
+    [
+     0.517,
+     0.504
+    ],
+    [
+     0.517,
+     0.692
+    ],
+    [
+     0.517,
+     1.4
+    ],
+    [
+     0.517,
+     1.506
+    ],
+    [
+     1.735,
+     1.536
+    ],
+    [
+     2.035,
+     1.364
+    ],
+    [
+     2.097,
+     0.992
+    ],
+    [
+     1.977,
+     0.992
+    ],
+    [
+     1.59,
+     0.942
+    ],
+    [
+     1.108,
+     0.504
+    ]
+   ],
+   "top": [
+    [
+     0.782,
+     0.467
+    ],
+    [
+     0.782,
+     1.829
+    ],
+    [
+     0.786,
+     2.149
+    ],
+    [
+     0.786,
+     2.195
+    ],
+    [
+     1.358,
+     2.195
+    ],
+    [
+     1.358,
+     0.397
+    ]
+   ],
+   "slots": [
+    "paint",
+    "paint2",
+    "carbon",
+    "trim",
+    "chrome",
+    "lampInd"
+   ]
+  },
+  {
+   "panel": "hood",
+   "top": [
+    [
+     0,
+     1.745
+    ],
+    [
+     0.479,
+     1.741
+    ],
+    [
+     0.778,
+     1.829
+    ],
+    [
+     0.782,
+     2.149
+    ],
+    [
+     0.527,
+     1.871
+    ],
+    [
+     0.383,
+     1.901
+    ],
+    [
+     0,
+     1.905
+    ]
+   ],
+   "box": {
+    "y": [
+     1.274,
+     null
+    ]
+   },
+   "margin": 0.045
+  },
+  {
+   "panel": "bumperF",
+   "side": [
+    [
+     1.63,
+     0.992
+    ],
+    [
+     1.977,
+     0.992
+    ],
+    [
+     2.097,
+     0.992
+    ],
+    [
+     2.095,
+     1.132
+    ],
+    [
+     2.495,
+     1.132
+    ],
+    [
+     2.495,
+     0
+    ],
+    [
+     1.63,
+     0
+    ]
+   ],
+   "margin": 0.05
+  },
+  {
+   "panel": "trunk",
+   "top": [
+    [
+     0,
+     -1.223
+    ],
+    [
+     0.81,
+     -1.259
+    ],
+    [
+     0.806,
+     -1.735
+    ],
+    [
+     0.782,
+     -2.231
+    ],
+    [
+     0.762,
+     -2.295
+    ],
+    [
+     0.73,
+     -2.327
+    ],
+    [
+     0.65,
+     -2.367
+    ],
+    [
+     0.65,
+     -2.479
+    ],
+    [
+     0.65,
+     -2.801
+    ],
+    [
+     0,
+     -2.801
+    ]
+   ],
+   "box": {
+    "y": [
+     0.616,
+     null
+    ]
+   },
+   "margin": 0.08
+  },
+  {
+   "panel": "bumperR",
+   "side": [
+    [
+     -1.63,
+     0.684
+    ],
+    [
+     -1.971,
+     0.684
+    ],
+    [
+     -2.439,
+     0.688
+    ],
+    [
+     -2.501,
+     0.688
+    ],
+    [
+     -2.901,
+     0.688
+    ],
+    [
+     -2.901,
+     0
+    ],
+    [
+     -1.63,
+     0
+    ]
+   ],
+   "margin": 0.05
+  },
+  {
+   "panel": "skirt*",
+   "side": [
+    [
+     1.156,
+     0.5
+    ],
+    [
+     0.527,
+     0.5
+    ],
+    [
+     0.487,
+     0.492
+    ],
+    [
+     -0.755,
+     0.492
+    ],
+    [
+     -0.825,
+     0.64
+    ],
+    [
+     -1.159,
+     0.64
+    ],
+    [
+     -1.159,
+     0
+    ],
+    [
+     1.156,
+     0
+    ]
+   ],
+   "margin": 0.03
+  },
+  {
+   "panel": "roof",
+   "top": [
+    [
+     0,
+     1.331
+    ],
+    [
+     0.414,
+     1.281
+    ],
+    [
+     0.414,
+     -0.427
+    ],
+    [
+     0,
+     -0.477
+    ]
+   ],
+   "margin": 0.04
+  }
+ ],
+ "structure": {
+  "at": "mid",
+  "engine": "V12",
+  "seats": 2
+ },
+ "cabin": {
+  "drive": "L"
+ },
+ "plates": {
+  "style": "eu"
+ }
+}
