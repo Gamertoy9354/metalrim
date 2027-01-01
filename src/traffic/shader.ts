@@ -4,9 +4,9 @@ import { patch } from '../render/patch.ts';
 export const trafficMaterial = (): ShaderMaterial => patch(new ShaderMaterial({ name: 'traffic', uniforms: { uFleet: { value: 0 } }, vertexShader: /* glsl */`
 #include <common>
 #include <mr_pars_vertex>
-attribute vec4 nrm; attribute vec4 dat; attribute vec4 iCol; attribute vec4 iLamp; attribute vec4 iFx; attribute vec4 iDent; attribute vec4 iDent2; varying vec3 vN; varying vec3 vO; flat varying vec3 vCol; flat varying vec4 vLamp; flat varying vec2 vS; varying float vD;
+attribute vec4 nrm; attribute vec4 dat; attribute vec4 iCol; attribute vec4 iLamp; attribute vec4 iFx; attribute vec4 iDent; attribute vec4 iDent2; varying vec3 vN; varying vec3 vO; flat varying vec3 vCol; flat varying vec4 vLamp; flat varying vec2 vS; varying float vD; flat varying float vGone;
 void main() {
-	vec3 p = position, n = nrm.xyz; vO = p; vCol = iCol.rgb; vLamp = iLamp; vS = vec2(dat.x, dat.z / 255.0); vD = 0.0; float wi = dat.w;
+	vGone = iCol.w; vec3 p = position, n = nrm.xyz; vO = p; vCol = iCol.rgb; vLamp = iLamp; vS = vec2(dat.x, dat.z / 255.0); vD = 0.0; float wi = dat.w;
 	if (wi > 0.5) { vec2 c = vec2(iFx.w, wi < 1.5 ? iFx.y : iFx.z); float s = sin(iFx.x), k = cos(iFx.x); vec2 q = p.yz - c; p.yz = vec2(k * q.x - s * q.y, s * q.x + k * q.y) + c; n.yz = vec2(k * n.y - s * n.z, s * n.y + k * n.z); }
 	for (int i = 0; i < 2; i++) { vec4 e = i == 0 ? iDent : iDent2; float m = length(e.zw); if (m < 0.001) continue; vec2 q = p.xz - e.xy; float d = length(q) / (0.7 + m * 2.2); if (d < 1.0) { float k = 1.0 - d * d * (3.0 - 2.0 * d), w = 0.7 + 0.6 * sin(p.x * 7.0 + p.y * 9.0) * sin(p.z * 8.0 + p.y * 5.0); p.xz += e.zw * k * w; p.y += m * k * (w - 0.7) * 0.6; n.xz += normalize(q + 0.001) * k * m * 2.4 * (w - 0.5); vD += k * min(1.0, m * 3.0); } }
 	n = mat3(instanceMatrix) * n; vN = dot(n, n) > 1e-6 ? normalize(n) : vec3(0.0, 1.0, 0.0); vec4 mvPosition = viewMatrix * instanceMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mvPosition;
@@ -14,8 +14,9 @@ void main() {
 }`, fragmentShader: /* glsl */`
 #include <common>
 #include <mr_pars_fragment>
-varying vec3 vN; varying vec3 vO; flat varying vec3 vCol; flat varying vec4 vLamp; flat varying vec2 vS; varying float vD;
+varying vec3 vN; varying vec3 vO; flat varying vec3 vCol; flat varying vec4 vLamp; flat varying vec2 vS; varying float vD; flat varying float vGone;
 void main() {
+	if (vGone > 0.01 && fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) < vGone) discard; // appears and leaves as a fine dither
 	vec3 N = dot(vN, vN) > 1e-6 ? normalize(vN) : vec3(0.0, 1.0, 0.0), V = normalize(gCamPos - vMrPos); if (!gl_FrontFacing) N = -N; float nv = saturate(dot(N, V)), dist = length(gCamPos - vMrPos); int s = int(vS.x + 0.5); bool real = s >= 32; if (real) s -= 32; // +32: a baked model, its panel gaps are geometry
 	 vec3 a = vec3(0.015), em = vec3(0.0); float r = 0.6, m = 0.0, coat = 0.0;
 	if (s == 0) { a = vCol; r = 0.42; m = 0.15; coat = 1.0; float seam = min(min(abs(vO.z - 0.92), abs(vO.z + 0.12)), abs(vO.z + 1.08)); if (!real && abs(vN.y) < 0.8 && dist < 45.0 && abs(vO.x) > 0.6) a *= mix(0.35, 1.0, smoothstep(0.004, 0.012, seam + step(1.25, vO.y))); }

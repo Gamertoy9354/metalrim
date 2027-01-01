@@ -76,8 +76,8 @@ export class CarSim extends RigidBox {
     }
     if (!s.engineOn) t = 0;
     const key = this.digital; this.thr += clamp(t - this.thr, -dt * 12, dt * (key ? 4.5 : 9)); this.brk += clamp(b - this.brk, -dt * 14, dt * (key ? 5 : 10));
-    // Hands: quick at parking speed, calm on the motorway, and always quick when catching a slide.
-    const st = clamp(i.steer, -1, 1), back = Math.abs(st) < Math.abs(this.steerF) || st * this.steerF < 0, catching = st * s.slipAngle > 0 && Math.abs(s.slipAngle) > 0.1, rate = (!key ? 11 - 5 * smooth(15, 60, s.speed) : catching ? 7.5 : back ? 3.4 + 4.6 * Math.exp(-s.speed / 20) : 1.7 + 4.3 * Math.exp(-s.speed / 15)) * this.sens; this.steerF += clamp(st - this.steerF, -rate * dt, rate * dt);
+    // Hands: about 0.15 s to full lock in town, a little calmer on the motorway, quickest when letting go or catching a slide.
+    const st = clamp(i.steer, -1, 1), back = Math.abs(st) < Math.abs(this.steerF) || st * this.steerF < 0, catching = st * s.slipAngle > 0 && Math.abs(s.slipAngle) > 0.1, rate = (!key ? 12 - 3 * smooth(20, 70, s.speed) : catching || back ? 11 : 7.5 + 2.5 * Math.exp(-s.speed / 25)) * this.sens; this.steerF += clamp(st - this.steerF, -rate * dt, rate * dt);
     this.sinceShift += dt; if (i.shiftUp) { this.shift(1); i.shiftUp = false; } if (i.shiftDown) { this.shift(-1); i.shiftDown = false; }
     if (this.shiftT > 0) this.shiftT -= dt;
     // automatic box: thinks in road speed, so wheelspin and slides do not make it hunt
@@ -127,7 +127,7 @@ export class CarSim extends RigidBox {
     const beta = speed > 2.5 ? Math.atan2(-vs, Math.abs(vl)) : 0;                                  // + = nose left of travel
     const arc = A.mode === 'arcade' ? 1 : A.mode === 'street' ? 0.55 : 0, wetK = this.wet;
     // ---- steering
-    const latA = tyre.mu * G * 1.2, geo = Math.atan((P.wheelbase * latA) / Math.max(speed * speed, 1)) + (this.digital ? 0.088 : 0.13), lim = P.steer.lock + (Math.min(P.steer.lock, geo) - P.steer.lock) * (this.digital ? 1 : A.steerSpeedLimit);
+    const latA = tyre.mu * G * 1.2, geo = Math.atan((P.wheelbase * latA) / Math.max(speed * speed, 1)) + (this.digital ? 0.105 : 0.13), lim = P.steer.lock + (Math.min(P.steer.lock, geo) - P.steer.lock) * (this.digital ? 1 : A.steerSpeedLimit);
     let d = -this.steerF * lim; const cs = A.counterSteer * (A.mode === 'sim' ? 0.5 : 1) * smooth(4, 9, speed) * (vl > 0 ? 1 : 0) * smooth(0.1, 0.24, Math.abs(beta)); // up to 6 degrees is ordinary cornering
     if (cs > 0) { const fv = Math.atan2(vs + yawR * (P.wheelbase * 0.5 - this.cgz), Math.max(vl, 1)); d += cs * fv; }
     d = clamp(d + s.damage.steer * 0.05, -P.steer.lock, P.steer.lock); s.steer = -d / P.steer.lock;
@@ -210,6 +210,8 @@ export class CarSim extends RigidBox {
         let loss = 0; for (let i = 0; i < 4; i++) { const ws = s.wheels[i]!; loss -= (this.dirX[i]! * ws.fx + this.latX[i]! * ws.fy) * v.x + (this.dirZ[i]! * ws.fx + this.latZ[i]! * ws.fy) * v.z; } loss = Math.max(0, (loss * this.im) / speed);
         const push = arc * this.thr * (loss * 0.62 + 1.4 * Math.min(1, Math.abs(beta) * 2.2)) * smooth(75, 45, speed); this.Fx += (v.x / speed) * push * P.mass; this.Fz += (v.z / speed) * push * P.mass;
       } else if (A.esc > 0 && inp.handbrake < 0.3) { const firm = A.mode === 'arcade' ? 3.2 : A.mode === 'street' ? 2.4 : 1; ayaw = -A.esc * firm * (clamp(beta, -0.5, 0.5) * 6 * smooth(0.085, 0.18, Math.abs(beta)) + (yawR - pathRate) * 2.2 * smooth(0.075, 0.16, Math.abs(beta))) - arc * (yawR - pathRate) * 1.5; }
+      // The body follows the hands: turn-in and straightening up come with the wheel, not half a second later. Never in a slide or in Sim, never more turn once the inner wheels go light, and straightening only with the wheel let go.
+      if (arc > 0 && !drift && inp.handbrake < 0.3 && vl > 4) { const most = (tyre.mu * G * 0.95) / speed, ref = clamp((-this.steerF * lim * speed) / (P.wheelbase * (1 + speed * speed * 0.0022)), -most, most); const NL = this.N[0]! + this.N[2]!, NR = this.N[1]! + this.N[3]!, more = (ref - yawR) * yawR > 0, stay = more ? smooth(0.1, 0.45, (2 * Math.min(NL, NR)) / (NL + NR + 1)) : Math.abs(inp.steer) < 0.02 ? 1 - smooth(0.08, 0.3, Math.abs(this.steerF)) : 0; ayaw += clamp((ref - yawR) * 5.5 * Math.sqrt(arc), -3, 3) * stay * smooth(4, 10, vl) * (1 - smooth(0.14, 0.26, Math.abs(beta))); }
       if (inp.handbrake > 0.3 && arc > 0 && vl > 5 && Math.abs(beta) < 0.9) ayaw += -this.steerF * 2.6 * arc;
       const T = ayaw * this.iy; this.Tx += this.ux * T; this.Ty += this.uy * T; this.Tz += this.uz * T;
     }
